@@ -103,13 +103,13 @@ function Index() {
   };
 
   return (
-    <div className="h-[100dvh] overflow-hidden bg-white text-black">
-      <div className="mx-auto flex h-full w-full max-w-[430px] flex-col overflow-hidden">
+    <div className="min-h-[100dvh] bg-white text-black">
+      <div className="mx-auto flex min-h-[100dvh] w-full max-w-[430px] flex-col">
         {/* Header */}
         <header className="relative z-30 shrink-0 bg-white">
-          <div className="px-3 pt-1.5">
+          <div className="px-3.5 pt-2.5">
             <div className="flex items-center justify-between">
-              <Link to="/" className="font-serif text-[22px] font-semibold leading-none tracking-tight">
+              <Link to="/" className="font-serif text-[25px] font-semibold leading-none tracking-tight">
                 <span className="text-[#CE1126]">R</span>
                 <span className="text-[#F5B400]">O</span>
                 <span className="text-[#002B7F]">M</span>
@@ -117,34 +117,34 @@ function Index() {
               </Link>
               <div className="-mr-1.5 flex items-center">
                 <IconBtn label="Cont">
-                  <User className="h-[17px] w-[17px]" strokeWidth={1.5} />
+                  <User className="h-[18px] w-[18px]" strokeWidth={1.5} />
                 </IconBtn>
                 <IconBtn label="Favorite">
-                  <Heart className="h-[17px] w-[17px]" strokeWidth={1.5} />
+                  <Heart className="h-[18px] w-[18px]" strokeWidth={1.5} />
                 </IconBtn>
                 <IconBtn label="Coș" badge={cartCount} onClick={() => setCartOpen(true)}>
-                  <ShoppingBag className="h-[17px] w-[17px]" strokeWidth={1.5} />
+                  <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.5} />
                 </IconBtn>
               </div>
             </div>
-            <div className="-mx-1.5 flex items-center justify-between pb-0.5">
+            <div className="-mx-1.5 flex items-center justify-between pb-1 pt-0.5">
               <Link
                 to="/categorii"
-                className="grid h-7 w-7 place-items-center text-black"
+                className="grid h-8 w-8 place-items-center text-black"
                 aria-label="Meniu"
               >
-                <Menu className="h-[17px] w-[17px]" strokeWidth={1.5} />
+                <Menu className="h-[18px] w-[18px]" strokeWidth={1.5} />
               </Link>
               <button
                 type="button"
                 onClick={() => setSearchOpen((v) => !v)}
-                className="grid h-7 w-7 place-items-center text-black"
+                className="grid h-8 w-8 place-items-center text-black"
                 aria-label="Caută"
               >
                 {searchOpen ? (
-                  <X className="h-[17px] w-[17px]" strokeWidth={1.5} />
+                  <X className="h-[18px] w-[18px]" strokeWidth={1.5} />
                 ) : (
-                  <Search className="h-[17px] w-[17px]" strokeWidth={1.5} />
+                  <Search className="h-[18px] w-[18px]" strokeWidth={1.5} />
                 )}
               </button>
             </div>
@@ -189,10 +189,10 @@ function Index() {
           )}
         </header>
 
-        {/* Hero map — ocupă spațiul rămas ca totul să încapă pe un ecran */}
-        <section className="relative flex min-h-0 w-full flex-1 flex-col bg-white">
-          <div className="relative min-h-0 w-full flex-1 px-0.5">
-            <p className="pointer-events-none absolute left-2 top-1 z-10 max-w-[9.2rem] font-serif text-[12px] font-medium leading-[1.1] text-black">
+        {/* Hero map — poza clientului + titlu clar sub hartă */}
+        <section className="relative w-full shrink-0 bg-white">
+          <div className="relative w-full px-0.5">
+            <p className="pointer-events-none absolute left-2.5 top-1.5 z-10 max-w-[9.8rem] font-serif text-[13px] font-medium leading-[1.15] text-black">
               Acțiuni pentru un magazin fizic
             </p>
 
@@ -201,29 +201,29 @@ function Index() {
               alt="Hartă România"
               width={1024}
               height={744}
-              className="pointer-events-none mx-auto block h-full w-full object-contain object-center"
+              className="pointer-events-none mx-auto block h-auto max-h-[38dvh] w-full object-contain object-center"
             />
           </div>
 
-          <div className="flex shrink-0 items-center justify-between gap-1.5 px-2 pb-0.5 pt-1">
-            <p className="min-w-0 flex-1 whitespace-nowrap font-serif text-[17px] italic leading-none tracking-[-0.025em] text-black">
+          <div className="relative z-10 flex items-center justify-between gap-1.5 bg-white px-2 pb-1 pt-2.5">
+            <p className="min-w-0 flex-1 whitespace-nowrap font-serif text-[19px] italic leading-none tracking-[-0.025em] text-black">
               Platforma producătorilor români
             </p>
             <button type="button" className="flex shrink-0 items-center gap-1 text-black">
-              <span className="text-right font-serif text-[9px] leading-[1.05] tracking-tight">
+              <span className="text-right font-serif text-[9.5px] leading-[1.05] tracking-tight">
                 adaugă
                 <br />
                 producător
               </span>
-              <svg viewBox="0 0 32 24" className="h-5 w-6" aria-hidden="true">
+              <svg viewBox="0 0 32 24" className="h-6 w-7" aria-hidden="true">
                 <path d="M16 24L0 0h32L16 24z" fill="#000" />
               </svg>
             </button>
           </div>
         </section>
 
-        {/* Media — mai joasă ca să încapă pe un ecran */}
-        <section className="w-full shrink-0 px-[3px] pt-1">
+        {/* Media — ~3 carduri vizibile + peek */}
+        <section className="w-full shrink-0 px-[3px] pt-2.5">
           <div
             className="flex gap-[2px] overflow-x-auto"
             style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
@@ -233,7 +233,7 @@ function Index() {
                 key={item.id}
                 type="button"
                 onClick={() => item.type === "video" && setVideoOpen(true)}
-                className="relative h-[72px] w-[30%] shrink-0 overflow-hidden rounded-[2px] bg-black/10"
+                className="relative aspect-[4/5] w-[32.5%] shrink-0 overflow-hidden rounded-[2px] bg-black/10"
                 aria-label={item.label}
               >
                 <img
@@ -246,8 +246,8 @@ function Index() {
                   <>
                     <div className="absolute inset-0 bg-black/15" />
                     <span className="absolute inset-0 grid place-items-center">
-                      <span className="grid h-8 w-8 place-items-center rounded-full bg-white/92 shadow-md">
-                        <Play className="ml-0.5 h-3 w-3 fill-black text-black" />
+                      <span className="grid h-11 w-11 place-items-center rounded-full bg-white/92 shadow-md">
+                        <Play className="ml-0.5 h-3.5 w-3.5 fill-black text-black" />
                       </span>
                     </span>
                   </>
@@ -257,9 +257,9 @@ function Index() {
           </div>
         </section>
 
-        {/* Categorii */}
-        <section className="w-full shrink-0 px-1.5 pt-1.5 pb-0.5">
-          <div className="flex flex-col gap-y-1.5">
+        {/* Categorii — densitate ca în mockup */}
+        <section className="w-full shrink-0 px-1.5 pt-3.5 pb-1">
+          <div className="flex flex-col gap-y-[11px]">
             {CATEGORY_ROWS.map((row, i) => (
               <div
                 key={i}
@@ -272,10 +272,10 @@ function Index() {
                   <Link
                     key={c.name}
                     to="/categorii"
-                    className="flex flex-col items-center gap-px text-center"
+                    className="flex flex-col items-center gap-[3px] text-center"
                   >
-                    <span className="grid h-5 w-5 place-items-center text-black">{c.icon}</span>
-                    <span className="max-w-[4.6rem] text-[9.5px] font-medium leading-[1.1] text-black">
+                    <span className="grid h-6 w-6 place-items-center text-black">{c.icon}</span>
+                    <span className="max-w-[4.6rem] text-[10.5px] font-medium leading-[1.15] text-black">
                       {c.name}
                     </span>
                   </Link>
@@ -286,8 +286,8 @@ function Index() {
         </section>
 
         {/* Stats */}
-        <section className="shrink-0 overflow-hidden bg-[#d6d6d6] text-black">
-          <div className="flex animate-marquee whitespace-nowrap py-[5px]">
+        <section className="mt-auto shrink-0 overflow-hidden bg-[#d6d6d6] text-black">
+          <div className="flex animate-marquee whitespace-nowrap py-[7px]">
             {[0, 1].map((copy) => (
               <div key={copy} className="flex shrink-0 items-center gap-9 px-5">
                 <Stat n="350" l="producători" />
@@ -302,7 +302,7 @@ function Index() {
         </section>
 
         {/* Social + share */}
-        <footer className="flex w-full shrink-0 items-center justify-between gap-2 px-2 py-1">
+        <footer className="flex w-full shrink-0 items-center justify-between gap-2 px-2.5 py-1.5">
           <div className="flex items-center gap-0.5">
             <SocialBtn label="Google">
               <GoogleG />
@@ -425,7 +425,7 @@ function SocialBtn({
 
 /* —— Iconițe linie subțire, stil mockup —— */
 function iconCls() {
-  return "h-[18px] w-[18px]";
+  return "h-[22px] w-[22px]";
 }
 
 function IconFacturi() {
