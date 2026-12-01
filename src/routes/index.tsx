@@ -15,7 +15,7 @@ import {
   Youtube,
   Instagram,
 } from "lucide-react";
-import romaniaCutout from "@/assets/romania-cutout.webp";
+import romaniaMap from "@/assets/romania-map-client.jpg";
 import catAlimentare from "@/assets/categories/alimentare.jpg";
 import catBauturi from "@/assets/categories/bauturi.jpg";
 import catCasa from "@/assets/categories/casa-gradina.jpg";
@@ -189,40 +189,36 @@ function Index() {
           )}
         </header>
 
-        {/* Hero map — edge-to-edge în coloana de telefon */}
+        {/* Hero map — poza clientului + titlu ca în mockup */}
         <section className="relative w-full shrink-0 bg-white">
-          <div className="relative w-full px-0.5 pt-1" style={{ aspectRatio: "1 / 0.92" }}>
+          <div className="relative w-full px-0.5">
             <img
-              src={romaniaCutout}
+              src={romaniaMap}
               alt="Hartă România"
-              className="pointer-events-none absolute inset-0 h-full w-full object-contain object-center"
-              style={{
-                filter:
-                  "drop-shadow(0 0 0.5px #111) drop-shadow(0 0 0.5px #111) drop-shadow(0 2px 6px rgba(0,0,0,0.14))",
-              }}
+              width={1024}
+              height={744}
+              className="pointer-events-none mx-auto block h-auto w-full object-contain object-center"
             />
 
-            <p className="pointer-events-none absolute left-[10px] top-[6px] z-10 max-w-[9.6rem] font-serif text-[14px] font-medium leading-[1.15] text-black">
+            <p className="pointer-events-none absolute left-2.5 top-1.5 z-10 max-w-[9.8rem] font-serif text-[13px] font-medium leading-[1.15] text-black">
               Acțiuni pentru un magazin fizic
             </p>
 
-            <p className="pointer-events-none absolute bottom-[4px] left-[10px] z-10 max-w-[11.5rem] font-serif text-[15px] italic leading-[1.2] text-black">
-              Platforma producătorilor români
-            </p>
-
-            <button
-              type="button"
-              className="absolute bottom-[6px] right-[10px] z-10 flex flex-col items-center text-black"
-            >
-              <span className="font-serif text-[12.5px] leading-none tracking-tight">adaugă producător</span>
-              <svg
-                viewBox="0 0 20 14"
-                className="mt-[3px] h-[11px] w-[16px]"
-                aria-hidden="true"
-              >
-                <path d="M10 14L0 0h20L10 14z" fill="#000" />
-              </svg>
-            </button>
+            <div className="absolute inset-x-0 bottom-1.5 z-10 flex items-center justify-between gap-1.5 px-1.5">
+              <p className="min-w-0 flex-1 whitespace-nowrap font-serif text-[19px] italic leading-none tracking-[-0.025em] text-black">
+                Platforma producătorilor români
+              </p>
+              <button type="button" className="flex shrink-0 items-center gap-1 text-black">
+                <span className="text-right font-serif text-[9.5px] leading-[1.05] tracking-tight">
+                  adaugă
+                  <br />
+                  producător
+                </span>
+                <svg viewBox="0 0 32 24" className="h-6 w-7" aria-hidden="true">
+                  <path d="M16 24L0 0h32L16 24z" fill="#000" />
+                </svg>
+              </button>
+            </div>
           </div>
         </section>
 
