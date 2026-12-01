@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { products as catalog } from "@/lib/products";
 import { useCart } from "@/lib/cart";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Search,
   Menu,
@@ -10,21 +10,7 @@ import {
   ShoppingBag,
   Play,
   X,
-  MapPin,
-  Sparkles,
-  UtensilsCrossed,
-  Shirt,
-  Wine,
-  BookOpen,
-  Car,
-  Hammer,
-  Sprout,
-  Gem,
-  Wrench,
-  ToyBrick,
-  HardHat,
-  Scissors,
-  Armchair,
+  Share,
   Facebook,
   Youtube,
   Instagram,
@@ -40,39 +26,45 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const CATEGORIES = [
-  { name: "Cosmetice", icon: Sparkles },
-  { name: "Alimentare", icon: UtensilsCrossed },
-  { name: "Îmbrăcăminte", icon: Shirt },
-  { name: "Băuturi", icon: Wine },
-  { name: "Lectură", icon: BookOpen },
-  { name: "Auto", icon: Car },
-  { name: "Bricolaj", icon: Hammer },
-  { name: "Casă grădină", icon: Sprout },
-  { name: "Bijuterii", icon: Gem },
-  { name: "Unelte", icon: Wrench },
-  { name: "Jucării", icon: ToyBrick },
-  { name: "Construcții", icon: HardHat },
-  { name: "Meșteșuguri", icon: Scissors },
-  { name: "Mobilă", icon: Armchair },
-] as const;
+type Cat = { name: string; icon: ReactNode };
 
-// Aliniere ca în mockup-ul clientului: 4 / 5 / 5
-const CATEGORY_ROWS = [CATEGORIES.slice(0, 4), CATEGORIES.slice(4, 9), CATEGORIES.slice(9, 14)];
+const CATEGORY_ROWS: Cat[][] = [
+  [
+    { name: "Facturi", icon: <IconFacturi /> },
+    { name: "Îmbrăcăminte", icon: <IconShirt /> },
+    { name: "Cosmetice", icon: <IconCosmetice /> },
+    { name: "Alimentare", icon: <IconAlimentare /> },
+    { name: "Băuturi", icon: <IconBauturi /> },
+  ],
+  [
+    { name: "Lectură", icon: <IconLectura /> },
+    { name: "Farmaceutice", icon: <IconFarma /> },
+    { name: "excursii", icon: <IconExcursii /> },
+    { name: "Casă grădină", icon: <IconCasa /> },
+    { name: "Bijuterii", icon: <IconBijuterii /> },
+  ],
+  [
+    { name: "Auto", icon: <IconAuto /> },
+    { name: "Bilete", icon: <IconBilete /> },
+    { name: "Jucării", icon: <IconJucarii /> },
+    { name: "Construcții", icon: <IconConstructii /> },
+    { name: "Meșteșuguri", icon: <IconMestesuguri /> },
+    { name: "Mobilă", icon: <IconMobila /> },
+  ],
+];
 
 type MediaItem = {
   id: string;
   type: "video" | "foto";
   label: string;
   image: string;
-  badge?: string;
 };
 
 const MEDIA_ITEMS: MediaItem[] = [
   { id: "video", type: "video", label: "Povestea noastră", image: catImbracaminte },
   { id: "foto-1", type: "foto", label: "Piața de legume", image: catAlimentare },
   { id: "foto-2", type: "foto", label: "Meșterul din Maramureș", image: catCasa },
-  { id: "foto-3", type: "foto", label: "Galerie", image: catBauturi, badge: "+30 foto" },
+  { id: "foto-3", type: "foto", label: "Galerie", image: catBauturi },
   { id: "foto-4", type: "foto", label: "Atelier", image: catCosmetice },
 ];
 
@@ -93,240 +85,262 @@ function Index() {
       )
     : [];
 
-  return (
-    <div className="flex min-h-[100dvh] flex-col bg-white text-forest">
-      {/* Header */}
-      <header className="relative z-30 shrink-0 bg-white">
-        <div className="mx-auto max-w-6xl px-4 pt-2.5">
-          <div className="flex items-center justify-between">
-            <Link to="/" className="font-serif text-[26px] font-semibold leading-none tracking-tight">
-              <span className="text-[#CE1126]">R</span>
-              <span className="text-[#F5B400]">O</span>
-              <span className="text-[#1D4ED8]">M</span>
-              <span className="text-forest">producător</span>
-            </Link>
-            <div className="-mr-2 flex items-center">
-              <IconBtn label="Cont">
-                <User className="h-5 w-5" strokeWidth={1.6} />
-              </IconBtn>
-              <IconBtn label="Favorite">
-                <Heart className="h-5 w-5" strokeWidth={1.6} />
-              </IconBtn>
-              <IconBtn label="Coș" badge={cartCount} onClick={() => setCartOpen(true)}>
-                <ShoppingBag className="h-5 w-5" strokeWidth={1.6} />
-              </IconBtn>
-            </div>
-          </div>
-          <div className="-mx-2 flex items-center justify-between pb-1.5 pt-0">
-            <Link
-              to="/categorii"
-              className="grid h-9 w-9 place-items-center rounded-full text-forest hover:bg-forest/5"
-              aria-label="Meniu"
-            >
-              <Menu className="h-5 w-5" strokeWidth={1.6} />
-            </Link>
-            <button
-              type="button"
-              onClick={() => setSearchOpen((v) => !v)}
-              className="grid h-9 w-9 place-items-center rounded-full text-forest hover:bg-forest/5"
-              aria-label="Caută"
-            >
-              {searchOpen ? (
-                <X className="h-5 w-5" strokeWidth={1.6} />
-              ) : (
-                <Search className="h-5 w-5" strokeWidth={1.6} />
-              )}
-            </button>
-          </div>
-        </div>
-        {/* Linie sub search / deasupra hărții */}
-        <div className="border-b border-black/25" />
-        {searchOpen && (
-          <div className="absolute inset-x-0 top-full border-t border-forest/10 bg-white px-4 py-3 shadow-lg">
-            <div className="mx-auto flex max-w-6xl items-center gap-2 rounded-full border border-forest/15 bg-white px-3 py-2">
-              <Search className="h-4 w-4 shrink-0 text-forest-soft" />
-              <input
-                autoFocus
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Caută produse, regiuni, producători…"
-                className="min-w-0 flex-1 bg-transparent text-sm text-forest placeholder:text-forest-soft/70 focus:outline-none"
-              />
-              {query && (
-                <button type="button" onClick={() => setQuery("")} aria-label="Șterge">
-                  <X className="h-4 w-4 text-forest-soft" />
-                </button>
-              )}
-            </div>
-            {q && (
-              <ul className="mx-auto mt-2 max-w-6xl space-y-1">
-                {searchResults.length === 0 ? (
-                  <li className="px-2 py-2 text-sm text-forest-soft">Niciun rezultat.</li>
-                ) : (
-                  searchResults.slice(0, 5).map((p) => (
-                    <li key={p.id}>
-                      <Link
-                        to="/produs/$id"
-                        params={{ id: p.id }}
-                        className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-forest/5"
-                        onClick={() => setSearchOpen(false)}
-                      >
-                        <img src={p.image} alt="" className="h-9 w-9 rounded-lg object-cover" />
-                        <span className="font-serif text-sm text-forest">{p.name}</span>
-                        <span className="ml-auto text-xs text-forest-soft">{p.region}</span>
-                      </Link>
-                    </li>
-                  ))
-                )}
-              </ul>
-            )}
-          </div>
-        )}
-      </header>
+  const shareSite = async () => {
+    const url = typeof window !== "undefined" ? window.location.origin : "";
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: "ROMproducător",
+          text: "Platforma producătorilor români",
+          url,
+        });
+      } else {
+        await navigator.clipboard.writeText(url);
+      }
+    } catch {
+      /* cancelled */
+    }
+  };
 
-      {/* Hero — harta ca în poza clientului: întreagă, pe cât mai mult din alb */}
-      <section className="flex w-full flex-1 flex-col" style={{ minHeight: "34dvh" }}>
-        <div className="relative min-h-0 w-full flex-1 overflow-hidden bg-white">
-          <div className="absolute inset-0 flex items-center justify-center p-0.5">
-            <div
-              className="relative max-h-full max-w-full"
-              style={{ height: "100%", aspectRatio: "649 / 508" }}
-            >
-              <img
-                src={romaniaCutout}
-                alt="Hartă România"
-                className="pointer-events-none h-full w-full object-contain object-center"
-                style={{
-                  filter:
-                    "drop-shadow(0 0 0.6px #111) drop-shadow(0 0 0.6px #111) drop-shadow(0 3px 8px rgba(0,0,0,0.16))",
-                }}
-              />
-              <div className="pointer-events-none absolute left-[51%] top-[51%] -translate-x-1/2 -translate-y-full">
-                <span className="relative block animate-pin">
-                  <MapPin className="h-9 w-9 fill-[#8B1A1A] text-[#8B1A1A] drop-shadow-md" strokeWidth={1.4} />
-                  <span className="absolute left-1/2 top-[9px] -translate-x-1/2 text-[9px] font-bold text-white">
-                    C
-                  </span>
-                </span>
+  return (
+    <div className="min-h-[100dvh] bg-white text-black">
+      <div className="mx-auto flex min-h-[100dvh] w-full max-w-[430px] flex-col">
+        {/* Header */}
+        <header className="relative z-30 shrink-0 bg-white">
+          <div className="px-3.5 pt-2.5">
+            <div className="flex items-center justify-between">
+              <Link to="/" className="font-serif text-[25px] font-semibold leading-none tracking-tight">
+                <span className="text-[#CE1126]">R</span>
+                <span className="text-[#F5B400]">O</span>
+                <span className="text-[#002B7F]">M</span>
+                <span className="text-black">producător</span>
+              </Link>
+              <div className="-mr-1.5 flex items-center">
+                <IconBtn label="Cont">
+                  <User className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                </IconBtn>
+                <IconBtn label="Favorite">
+                  <Heart className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                </IconBtn>
+                <IconBtn label="Coș" badge={cartCount} onClick={() => setCartOpen(true)}>
+                  <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                </IconBtn>
               </div>
             </div>
+            <div className="-mx-1.5 flex items-center justify-between pb-1 pt-0.5">
+              <Link
+                to="/categorii"
+                className="grid h-8 w-8 place-items-center text-black"
+                aria-label="Meniu"
+              >
+                <Menu className="h-[18px] w-[18px]" strokeWidth={1.5} />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setSearchOpen((v) => !v)}
+                className="grid h-8 w-8 place-items-center text-black"
+                aria-label="Caută"
+              >
+                {searchOpen ? (
+                  <X className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                ) : (
+                  <Search className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                )}
+              </button>
+            </div>
           </div>
-        </div>
-      </section>
+          <div className="border-b border-black/30" />
+          {searchOpen && (
+            <div className="absolute inset-x-0 top-full z-40 border-b border-black/10 bg-white px-3.5 py-3 shadow-lg">
+              <div className="flex items-center gap-2 rounded-full border border-black/15 px-3 py-2">
+                <Search className="h-4 w-4 shrink-0 text-black/40" />
+                <input
+                  autoFocus
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Caută produse, regiuni, producători…"
+                  className="min-w-0 flex-1 bg-transparent text-sm text-black placeholder:text-black/40 focus:outline-none"
+                />
+              </div>
+              {q && (
+                <ul className="mt-2 space-y-1">
+                  {searchResults.length === 0 ? (
+                    <li className="px-1 py-2 text-sm text-black/50">Niciun rezultat.</li>
+                  ) : (
+                    searchResults.slice(0, 5).map((p) => (
+                      <li key={p.id}>
+                        <Link
+                          to="/produs/$id"
+                          params={{ id: p.id }}
+                          className="flex items-center gap-3 rounded-lg px-1 py-2 hover:bg-black/5"
+                          onClick={() => setSearchOpen(false)}
+                        >
+                          <img src={p.image} alt="" className="h-9 w-9 rounded-md object-cover" />
+                          <span className="font-serif text-sm">{p.name}</span>
+                          <span className="ml-auto text-xs text-black/45">{p.region}</span>
+                        </Link>
+                      </li>
+                    ))
+                  )}
+                </ul>
+              )}
+            </div>
+          )}
+        </header>
 
-      {/* Tagline */}
-      <p className="mx-auto w-full max-w-6xl shrink-0 px-4 py-1.5 font-serif text-[19px] italic leading-snug text-forest">
-        Platforma producătorilor români
-      </p>
+        {/* Hero map — edge-to-edge în coloana de telefon */}
+        <section className="relative w-full shrink-0 bg-white">
+          <div className="relative w-full px-0.5 pt-1" style={{ aspectRatio: "1 / 0.92" }}>
+            <img
+              src={romaniaCutout}
+              alt="Hartă România"
+              className="pointer-events-none absolute inset-0 h-full w-full object-contain object-center"
+              style={{
+                filter:
+                  "drop-shadow(0 0 0.5px #111) drop-shadow(0 0 0.5px #111) drop-shadow(0 2px 6px rgba(0,0,0,0.14))",
+              }}
+            />
 
-      {/* Media */}
-      <section className="mx-auto w-full max-w-6xl shrink-0 px-1.5">
-        <div
-          className="flex gap-[3px] overflow-x-auto snap-x snap-mandatory"
-          style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
-        >
-          {MEDIA_ITEMS.map((item) => (
+            <p className="pointer-events-none absolute left-[10px] top-[6px] z-10 max-w-[9.6rem] font-serif text-[14px] font-medium leading-[1.15] text-black">
+              Acțiuni pentru un magazin fizic
+            </p>
+
+            <p className="pointer-events-none absolute bottom-[4px] left-[10px] z-10 max-w-[11.5rem] font-serif text-[15px] italic leading-[1.2] text-black">
+              Platforma producătorilor români
+            </p>
+
             <button
-              key={item.id}
               type="button"
-              onClick={() => item.type === "video" && setVideoOpen(true)}
-              className="relative aspect-[17/20] w-[31%] shrink-0 snap-start sm:w-44 overflow-hidden rounded-[3px] bg-forest"
-              aria-label={item.label}
+              className="absolute bottom-[6px] right-[10px] z-10 flex flex-col items-center text-black"
             >
-              <img
-                src={item.image}
-                alt={item.label}
-                className="absolute inset-0 h-full w-full object-cover"
-                loading="lazy"
-              />
-              {item.type === "video" && (
-                <>
-                  <div className="absolute inset-0 bg-black/20" />
-                  <span className="absolute inset-0 grid place-items-center">
-                    <span className="grid h-12 w-12 place-items-center rounded-full bg-white/90 shadow-lg">
-                      <Play className="ml-0.5 h-4 w-4 fill-forest text-forest" />
-                    </span>
-                  </span>
-                </>
-              )}
-              {item.badge && (
-                <>
-                  <div className="absolute inset-0 bg-black/45" />
-                  <span className="absolute inset-0 grid place-items-center font-serif text-lg font-medium text-white">
-                    {item.badge}
-                  </span>
-                </>
-              )}
+              <span className="font-serif text-[12.5px] leading-none tracking-tight">adaugă producător</span>
+              <svg
+                viewBox="0 0 20 14"
+                className="mt-[3px] h-[11px] w-[16px]"
+                aria-hidden="true"
+              >
+                <path d="M10 14L0 0h20L10 14z" fill="#000" />
+              </svg>
             </button>
-          ))}
-        </div>
-      </section>
+          </div>
+        </section>
 
-      {/* Categorii */}
-      <section className="mx-auto w-full max-w-6xl shrink-0 px-2 pt-2.5 sm:max-w-2xl">
-        <div className="flex flex-col gap-y-2">
-          {CATEGORY_ROWS.map((row, i) => (
-            <div key={i} className="flex items-start justify-around">
-              {row.map((c) => {
-                const Icon = c.icon;
-                return (
+        {/* Media — ~3 carduri vizibile + peek */}
+        <section className="w-full shrink-0 px-[3px] pt-1">
+          <div
+            className="flex gap-[2px] overflow-x-auto"
+            style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
+          >
+            {MEDIA_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => item.type === "video" && setVideoOpen(true)}
+                className="relative aspect-[4/5] w-[32.5%] shrink-0 overflow-hidden rounded-[2px] bg-black/10"
+                aria-label={item.label}
+              >
+                <img
+                  src={item.image}
+                  alt={item.label}
+                  className="absolute inset-0 h-full w-full object-cover"
+                  loading="lazy"
+                />
+                {item.type === "video" && (
+                  <>
+                    <div className="absolute inset-0 bg-black/15" />
+                    <span className="absolute inset-0 grid place-items-center">
+                      <span className="grid h-11 w-11 place-items-center rounded-full bg-white/92 shadow-md">
+                        <Play className="ml-0.5 h-3.5 w-3.5 fill-black text-black" />
+                      </span>
+                    </span>
+                  </>
+                )}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* Categorii — densitate ca în mockup */}
+        <section className="w-full shrink-0 px-1.5 pt-2.5 pb-1">
+          <div className="flex flex-col gap-y-[11px]">
+            {CATEGORY_ROWS.map((row, i) => (
+              <div
+                key={i}
+                className="grid items-start"
+                style={{
+                  gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))`,
+                }}
+              >
+                {row.map((c) => (
                   <Link
                     key={c.name}
                     to="/categorii"
-                    className="flex flex-col items-center gap-0.5 text-center"
+                    className="flex flex-col items-center gap-[3px] text-center"
                   >
-                    <Icon className="h-6 w-6 text-forest/70 transition-transform hover:scale-105" strokeWidth={1.4} />
-                    <span className="whitespace-nowrap text-[12px] font-medium leading-tight text-forest">
+                    <span className="grid h-6 w-6 place-items-center text-black">{c.icon}</span>
+                    <span className="max-w-[4.6rem] text-[10.5px] font-medium leading-[1.15] text-black">
                       {c.name}
                     </span>
                   </Link>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      </section>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
 
-      {/* Stats — bară gri, text negru care alunecă */}
-      <section className="mt-auto shrink-0 overflow-hidden bg-[#d8d8d8] text-black">
-        <div className="flex animate-marquee whitespace-nowrap py-2">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex shrink-0 items-center gap-10 px-6">
-              <Stat n="350" l="producători" />
-              <Stat n="1500" l="produse" />
-              <Stat n="30" l="zile retur" />
-              <Stat n="350" l="producători" />
-              <Stat n="1500" l="produse" />
-              <Stat n="30" l="zile retur" />
-            </div>
-          ))}
-        </div>
-      </section>
+        {/* Stats */}
+        <section className="mt-auto shrink-0 overflow-hidden bg-[#d6d6d6] text-black">
+          <div className="flex animate-marquee whitespace-nowrap py-[7px]">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex shrink-0 items-center gap-9 px-5">
+                <Stat n="350" l="producători" />
+                <Stat n="1500" l="produse" />
+                <Stat n="30" l="zile retur" />
+                <Stat n="350" l="producători" />
+                <Stat n="1500" l="produse" />
+                <Stat n="30" l="zile retur" />
+              </div>
+            ))}
+          </div>
+        </section>
 
-      {/* Social */}
-      <footer className="w-full shrink-0 px-4 py-1.5">
-        <div className="flex w-1/2 items-center justify-between">
-          <SocialBtn label="Google">
-            <GoogleG />
-          </SocialBtn>
-          <SocialBtn label="TikTok" className="text-black">
-            <TikTokIcon />
-          </SocialBtn>
-          <SocialBtn label="YouTube" className="text-[#FF0000]">
-            <Youtube className="h-8 w-8" strokeWidth={1.6} />
-          </SocialBtn>
-          <SocialBtn label="Instagram" className="text-[#E1306C]">
-            <Instagram className="h-7 w-7" strokeWidth={1.8} />
-          </SocialBtn>
-          <SocialBtn label="X" className="text-black">
-            <XIcon />
-          </SocialBtn>
-          <SocialBtn label="Facebook" className="text-[#1877F2]">
-            <Facebook className="h-7 w-7 fill-current" strokeWidth={0} />
-          </SocialBtn>
-        </div>
-      </footer>
+        {/* Social + share */}
+        <footer className="flex w-full shrink-0 items-center justify-between gap-2 px-2.5 py-1.5">
+          <div className="flex items-center gap-0.5">
+            <SocialBtn label="Google">
+              <GoogleG />
+            </SocialBtn>
+            <SocialBtn label="Instagram" className="text-[#E1306C]">
+              <Instagram className="h-6 w-6" strokeWidth={1.7} />
+            </SocialBtn>
+            <SocialBtn label="TikTok" className="text-black">
+              <TikTokIcon />
+            </SocialBtn>
+            <SocialBtn label="YouTube" className="text-[#FF0000]">
+              <Youtube className="h-7 w-7" strokeWidth={1.5} />
+            </SocialBtn>
+            <SocialBtn label="X" className="text-black">
+              <XIcon />
+            </SocialBtn>
+            <SocialBtn label="Facebook" className="text-[#1877F2]">
+              <Facebook className="h-6 w-6 fill-current" strokeWidth={0} />
+            </SocialBtn>
+          </div>
+          <button
+            type="button"
+            onClick={shareSite}
+            className="flex items-center gap-1.5 text-left"
+          >
+            <span className="max-w-[7.5rem] font-serif text-[11.5px] leading-[1.15] text-black">
+              Fă-ne cunoscuți și prietenilor tăi
+            </span>
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-black/35">
+              <Share className="h-3 w-3" strokeWidth={1.75} />
+            </span>
+          </button>
+        </footer>
+      </div>
 
       {videoOpen && (
         <div
@@ -334,14 +348,14 @@ function Index() {
           onClick={() => setVideoOpen(false)}
         >
           <button
-            className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-white/95 text-forest"
+            className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-white/95"
             onClick={() => setVideoOpen(false)}
             aria-label="Închide"
           >
             <X className="h-5 w-5" />
           </button>
           <div
-            className="relative w-full max-w-sm overflow-hidden rounded-2xl bg-forest shadow-2xl"
+            className="relative w-full max-w-sm overflow-hidden rounded-2xl bg-black shadow-2xl"
             style={{ aspectRatio: "9/16" }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -349,9 +363,7 @@ function Index() {
             <div className="absolute inset-0 flex items-center justify-center">
               <Play className="h-16 w-16 text-white/70" />
             </div>
-            <p className="absolute bottom-4 left-5 font-serif text-white/90">
-              Povestea ROMproducător
-            </p>
+            <p className="absolute bottom-4 left-5 font-serif text-white/90">Povestea ROMproducător</p>
           </div>
         </div>
       )}
@@ -361,7 +373,7 @@ function Index() {
 
 function Stat({ n, l }: { n: string; l: string }) {
   return (
-    <p className="whitespace-nowrap text-[13px] font-bold uppercase leading-none tracking-wide text-black">
+    <p className="whitespace-nowrap text-[12px] font-bold uppercase leading-none tracking-wide">
       {n} {l}
     </p>
   );
@@ -373,7 +385,7 @@ function IconBtn({
   onClick,
   label,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   badge?: number;
   onClick?: () => void;
   label: string;
@@ -383,11 +395,11 @@ function IconBtn({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="relative grid h-9 w-9 place-items-center rounded-full text-forest transition-colors hover:bg-forest/5"
+      className="relative grid h-8 w-8 place-items-center text-black"
     >
       {children}
       {badge !== undefined && badge > 0 && (
-        <span className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-terracotta px-1 text-[10px] font-semibold text-white">
+        <span className="absolute right-0 top-0 grid h-3.5 min-w-3.5 place-items-center rounded-full bg-[#CE1126] px-0.5 text-[9px] font-semibold text-white">
           {badge}
         </span>
       )}
@@ -399,28 +411,160 @@ function SocialBtn({
   children,
   label,
   className,
-  style,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   label: string;
   className?: string;
-  style?: React.CSSProperties;
 }) {
   return (
     <button
       type="button"
       aria-label={label}
-      style={style}
-      className={`grid h-10 w-10 place-items-center transition-transform hover:scale-110 ${className ?? ""}`}
+      className={`grid h-8 w-8 place-items-center ${className ?? ""}`}
     >
       {children}
     </button>
   );
 }
 
+/* —— Iconițe linie subțire, stil mockup —— */
+function iconCls() {
+  return "h-[22px] w-[22px]";
+}
+
+function IconFacturi() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls()} fill="none" stroke="currentColor" strokeWidth="1.35">
+      <path d="M7 3.5h8.5L19 7v13.5H7z" />
+      <path d="M15.5 3.5V7H19" />
+      <path d="M10 11h6M10 14.5h6M10 18h4" />
+    </svg>
+  );
+}
+function IconShirt() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls()} fill="none" stroke="currentColor" strokeWidth="1.35">
+      <path d="M9 4.5 12 7l3-2.5 4 2-2 3.5V19.5H7V9.5L5 6z" />
+    </svg>
+  );
+}
+function IconCosmetice() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls()} fill="none" stroke="currentColor" strokeWidth="1.35">
+      <circle cx="12" cy="12" r="3.2" />
+      <path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6.2 6.2l1.6 1.6M16.2 16.2l1.6 1.6M17.8 6.2l-1.6 1.6M7.8 16.2l-1.6 1.6" />
+    </svg>
+  );
+}
+function IconAlimentare() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls()} fill="none" stroke="currentColor" strokeWidth="1.35">
+      <path d="M8 4.5v7M6 4.5v4a2 2 0 0 0 4 0v-4M10 11.5V19.5M15 4.5c0 3 2 4.5 2 7v8" />
+    </svg>
+  );
+}
+function IconBauturi() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls()} fill="none" stroke="currentColor" strokeWidth="1.35">
+      <path d="M8 4.5h8l-1.2 10.2a2.8 2.8 0 0 1-5.6 0L8 4.5zM12 14.7V19.5M9.5 19.5h5" />
+    </svg>
+  );
+}
+function IconLectura() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls()} fill="none" stroke="currentColor" strokeWidth="1.35">
+      <path d="M5 6.5c2.2-1 4.3-.7 7 .8 2.7-1.5 4.8-1.8 7-.8v11c-2.2-1-4.3-.7-7 .8-2.7-1.5-4.8-1.8-7-.8z" />
+      <path d="M12 7.3v11" />
+    </svg>
+  );
+}
+function IconFarma() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls()} fill="none" stroke="currentColor" strokeWidth="1.35">
+      <rect x="8.5" y="3.5" width="7" height="17" rx="3.5" />
+      <path d="M8.5 12h7" />
+    </svg>
+  );
+}
+function IconExcursii() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls()} fill="none" stroke="currentColor" strokeWidth="1.35">
+      <path d="m4 17.5 5.5-8 3.2 4.2L16 8.5l4 9" />
+    </svg>
+  );
+}
+function IconCasa() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls()} fill="none" stroke="currentColor" strokeWidth="1.35">
+      <path d="M4.5 11.5 12 5l7.5 6.5" />
+      <path d="M7 10.5V19h10v-8.5" />
+      <path d="M10.5 19v-5h3v5" />
+    </svg>
+  );
+}
+function IconBijuterii() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls()} fill="none" stroke="currentColor" strokeWidth="1.35">
+      <path d="M8 6.5h8l3 4.5-7 8-7-8z" />
+      <path d="M5 11h14M12 6.5 9.5 11 12 19l2.5-8L12 6.5z" />
+    </svg>
+  );
+}
+function IconAuto() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls()} fill="none" stroke="currentColor" strokeWidth="1.35">
+      <path d="M4 14.5h16v3.5H4z" />
+      <path d="M6 14.5 8 9h8l2 5.5" />
+      <circle cx="7.5" cy="18" r="1.2" />
+      <circle cx="16.5" cy="18" r="1.2" />
+    </svg>
+  );
+}
+function IconBilete() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls()} fill="none" stroke="currentColor" strokeWidth="1.35">
+      <path d="M4.5 8.5h15v3a1.8 1.8 0 0 0 0 3.5v3h-15v-3a1.8 1.8 0 0 0 0-3.5z" />
+      <path d="M10 9v9" strokeDasharray="1.5 2" />
+    </svg>
+  );
+}
+function IconJucarii() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls()} fill="none" stroke="currentColor" strokeWidth="1.35">
+      <rect x="6" y="9" width="12" height="9" rx="1.5" />
+      <path d="M9 9V7.5a3 3 0 0 1 6 0V9M4.5 12.5H6M18 12.5h1.5M9.5 13.5h.01M14.5 13.5h.01" />
+    </svg>
+  );
+}
+function IconConstructii() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls()} fill="none" stroke="currentColor" strokeWidth="1.35">
+      <path d="M5 19.5V10l7-5.5 7 5.5v9.5" />
+      <path d="M10 19.5v-5h4v5" />
+    </svg>
+  );
+}
+function IconMestesuguri() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls()} fill="none" stroke="currentColor" strokeWidth="1.35">
+      <circle cx="8" cy="8" r="2.5" />
+      <circle cx="16" cy="8" r="2.5" />
+      <path d="M8 10.5 12 19l4-8.5" />
+    </svg>
+  );
+}
+function IconMobila() {
+  return (
+    <svg viewBox="0 0 24 24" className={iconCls()} fill="none" stroke="currentColor" strokeWidth="1.35">
+      <path d="M5 13.5h14v4H5z" />
+      <path d="M7 13.5V9.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4M7 17.5v2M17 17.5v2" />
+    </svg>
+  );
+}
+
 function GoogleG() {
   return (
-    <svg viewBox="0 0 48 48" className="h-7 w-7" aria-hidden="true">
+    <svg viewBox="0 0 48 48" className="h-6 w-6" aria-hidden="true">
       <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.6 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.8 6C12.3 13.5 17.7 9.5 24 9.5z" />
       <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z" />
       <path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.8-6A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.8-6z" />
@@ -431,7 +575,7 @@ function GoogleG() {
 
 function XIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-[15px] w-[15px]" fill="currentColor" aria-hidden="true">
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z" />
     </svg>
   );
@@ -439,7 +583,7 @@ function XIcon() {
 
 function TikTokIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden="true">
       <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1-2.59-2.59 2.59 2.59 0 0 1 3.38-2.47V9.66a5.7 5.7 0 0 0-.79-.05 5.68 5.68 0 0 0-5.68 5.68A5.68 5.68 0 0 0 9.86 21a5.68 5.68 0 0 0 5.68-5.68V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.24-1.48z" />
     </svg>
   );
