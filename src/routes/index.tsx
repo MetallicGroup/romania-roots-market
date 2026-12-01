@@ -189,9 +189,13 @@ function Index() {
           )}
         </header>
 
-        {/* Hero map — poza clientului + titlu ca în mockup */}
+        {/* Hero map — poza clientului + titlu sub hartă */}
         <section className="relative w-full shrink-0 bg-white">
           <div className="relative w-full px-0.5">
+            <p className="pointer-events-none absolute left-2.5 top-1.5 z-10 max-w-[9.8rem] font-serif text-[13px] font-medium leading-[1.15] text-black">
+              Acțiuni pentru un magazin fizic
+            </p>
+
             <img
               src={romaniaMap}
               alt="Hartă România"
@@ -199,31 +203,27 @@ function Index() {
               height={744}
               className="pointer-events-none mx-auto block h-auto w-full object-contain object-center"
             />
+          </div>
 
-            <p className="pointer-events-none absolute left-2.5 top-1.5 z-10 max-w-[9.8rem] font-serif text-[13px] font-medium leading-[1.15] text-black">
-              Acțiuni pentru un magazin fizic
+          <div className="flex items-center justify-between gap-1.5 px-2 pb-1 pt-2">
+            <p className="min-w-0 flex-1 whitespace-nowrap font-serif text-[19px] italic leading-none tracking-[-0.025em] text-black">
+              Platforma producătorilor români
             </p>
-
-            <div className="absolute inset-x-0 bottom-1.5 z-10 flex items-center justify-between gap-1.5 px-1.5">
-              <p className="min-w-0 flex-1 whitespace-nowrap font-serif text-[19px] italic leading-none tracking-[-0.025em] text-black">
-                Platforma producătorilor români
-              </p>
-              <button type="button" className="flex shrink-0 items-center gap-1 text-black">
-                <span className="text-right font-serif text-[9.5px] leading-[1.05] tracking-tight">
-                  adaugă
-                  <br />
-                  producător
-                </span>
-                <svg viewBox="0 0 32 24" className="h-6 w-7" aria-hidden="true">
-                  <path d="M16 24L0 0h32L16 24z" fill="#000" />
-                </svg>
-              </button>
-            </div>
+            <button type="button" className="flex shrink-0 items-center gap-1 text-black">
+              <span className="text-right font-serif text-[9.5px] leading-[1.05] tracking-tight">
+                adaugă
+                <br />
+                producător
+              </span>
+              <svg viewBox="0 0 32 24" className="h-6 w-7" aria-hidden="true">
+                <path d="M16 24L0 0h32L16 24z" fill="#000" />
+              </svg>
+            </button>
           </div>
         </section>
 
         {/* Media — ~3 carduri vizibile + peek */}
-        <section className="w-full shrink-0 px-[3px] pt-1">
+        <section className="w-full shrink-0 px-[3px] pt-2.5">
           <div
             className="flex gap-[2px] overflow-x-auto"
             style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
@@ -258,7 +258,7 @@ function Index() {
         </section>
 
         {/* Categorii — densitate ca în mockup */}
-        <section className="w-full shrink-0 px-1.5 pt-2.5 pb-1">
+        <section className="w-full shrink-0 px-1.5 pt-3.5 pb-1">
           <div className="flex flex-col gap-y-[11px]">
             {CATEGORY_ROWS.map((row, i) => (
               <div
