@@ -9,15 +9,15 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as DespreRouteImport } from './routes/despre'
-import { Route as CategoriiRouteImport } from './routes/categorii'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ProdusIdRouteImport } from './routes/produs.$id'
+import { Route as CategoriiRouteImport } from './routes/categorii'
+import { Route as DespreRouteImport } from './routes/despre'
 import { Route as CategorieSlugRouteImport } from './routes/categorie.$slug'
+import { Route as ProdusIdRouteImport } from './routes/produs.$id'
 
-const DespreRoute = DespreRouteImport.update({
-  id: '/despre',
-  path: '/despre',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CategoriiRoute = CategoriiRouteImport.update({
@@ -25,19 +25,19 @@ const CategoriiRoute = CategoriiRouteImport.update({
   path: '/categorii',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProdusIdRoute = ProdusIdRouteImport.update({
-  id: '/produs/$id',
-  path: '/produs/$id',
+const DespreRoute = DespreRouteImport.update({
+  id: '/despre',
+  path: '/despre',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CategorieSlugRoute = CategorieSlugRouteImport.update({
   id: '/categorie/$slug',
   path: '/categorie/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdusIdRoute = ProdusIdRouteImport.update({
+  id: '/produs/$id',
+  path: '/produs/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -87,11 +87,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/despre': {
-      id: '/despre'
-      path: '/despre'
-      fullPath: '/despre'
-      preLoaderRoute: typeof DespreRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/categorii': {
@@ -101,18 +101,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CategoriiRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/produs/$id': {
-      id: '/produs/$id'
-      path: '/produs/$id'
-      fullPath: '/produs/$id'
-      preLoaderRoute: typeof ProdusIdRouteImport
+    '/despre': {
+      id: '/despre'
+      path: '/despre'
+      fullPath: '/despre'
+      preLoaderRoute: typeof DespreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/categorie/$slug': {
@@ -120,6 +113,13 @@ declare module '@tanstack/react-router' {
       path: '/categorie/$slug'
       fullPath: '/categorie/$slug'
       preLoaderRoute: typeof CategorieSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produs/$id': {
+      id: '/produs/$id'
+      path: '/produs/$id'
+      fullPath: '/produs/$id'
+      preLoaderRoute: typeof ProdusIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -135,3 +135,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

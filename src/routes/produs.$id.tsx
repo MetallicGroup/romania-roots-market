@@ -1,16 +1,23 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { getProduct, relatedProducts } from "@/lib/products";
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { getByProducer, getProduct, relatedProducts } from "@/lib/products";
 import { SiteHeader, SiteFooter } from "@/components/site-header";
 import { useCart } from "@/lib/cart";
-import { ProductStars } from "@/components/product-stars";
-import { Heart, MapPin, Plus, Minus, ShoppingBag, Play, Share2 } from "lucide-react";
+import { ProductListCard } from "@/components/product-list-card";
+import { ChevronDown, RefreshCw, ShoppingCart, Share } from "lucide-react";
+
+function defaultWeight(weights: string[]) {
+  return weights.find((w) => /1\s*kg/i.test(w)) ?? weights[weights.length - 1] ?? weights[0];
+}
 
 export const Route = createFileRoute("/produs/$id")({
   loader: ({ params }) => {
     const product = getProduct(params.id);
     if (!product) throw notFound();
-    return { product, related: relatedProducts(params.id, 12) };
+    const fromProducer = getByProducer(product.producer, product.id);
+    const related = relatedProducts(params.id, 12);
+    const listing = fromProducer.length >= 2 ? fromProducer : related;
+    return { product, listing };
   },
   head: ({ loaderData }) => {
     const p = loaderData?.product;
@@ -27,20 +34,49 @@ export const Route = createFileRoute("/produs/$id")({
   component: ProductPage,
 });
 
+function formatWeight(w: string) {
+  return w.replace(/kg/i, "Kg").replace(/g\b/i, "g");
+}
+
+function RatingStars() {
+  return (
+    <div className="flex shrink-0 items-center gap-0.5" aria-label="5 stele">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <svg key={i} viewBox="0 0 24 24" className="h-[18px] w-[18px]" aria-hidden="true">
+          <path
+            fill="#E8B923"
+            d="M12 2.5l2.72 5.51 6.08.88-4.4 4.29 1.04 6.07L12 16.4l-5.44 2.85 1.04-6.07-4.4-4.29 6.08-.88L12 2.5z"
+          />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
 function ProductPage() {
-  const { product, related } = Route.useLoaderData();
+  const { product, listing } = Route.useLoaderData();
   const { addToCart, setCartOpen } = useCart();
-  const [weight, setWeight] = useState(product.weights[0]);
-  const [qty, setQty] = useState(1);
-  const [saved, setSaved] = useState(false);
-  const [showAllRelated, setShowAllRelated] = useState(false);
+  const weight = defaultWeight(product.weights);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [tab, setTab] = useState<"info" | "producer">("producer");
+  const [stickyCta, setStickyCta] = useState(false);
+  const ctaRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    setShowAllRelated(false);
-    setWeight(product.weights[0]);
-    setQty(1);
-    setSaved(false);
-  }, [product.id, product.weights]);
+    setDetailsOpen(false);
+    setTab("producer");
+  }, [product.id]);
+
+  useEffect(() => {
+    const el = ctaRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setStickyCta(!entry.isIntersecting),
+      { threshold: 0, rootMargin: "-56px 0px 0px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [product.id]);
 
   const share = async () => {
     const url = typeof window !== "undefined" ? window.location.href : "";
@@ -55,186 +91,166 @@ function ProductPage() {
     }
   };
 
-  return (
-    <div className="min-h-screen bg-cream text-forest">
-      <SiteHeader />
-      <main className="mx-auto max-w-6xl px-4 py-4 md:py-10">
-        <nav className="mb-3 text-[10px] uppercase tracking-wider text-forest-soft md:mb-6 md:text-xs">
-          <Link to="/" className="hover:text-terracotta">Acasă</Link>
-          <span className="mx-2">/</span>
-          <Link to="/categorie/$slug" params={{ slug: product.category }} className="hover:text-terracotta">{product.category}</Link>
-          <span className="mx-2">/</span>
-          <span className="text-forest">{product.name}</span>
-        </nav>
+  const add = () => {
+    addToCart(product.id, 1);
+    setCartOpen(true);
+  };
 
-        <div className="grid gap-5 lg:grid-cols-2 lg:gap-10">
-          {/* Clip — compact pe mobil ca să încapă prețul + coșul pe primul ecran */}
-          <div className="relative aspect-[16/10] max-h-[32vh] w-full overflow-hidden rounded-2xl bg-forest shadow-md md:max-h-none md:aspect-[4/3] md:rounded-3xl lg:aspect-square">
-            <img src={product.image} alt={product.name} width={1024} height={1024} className="absolute inset-0 h-full w-full object-cover opacity-35" />
-            <div className="absolute inset-0 bg-forest/40" />
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 md:gap-3">
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-cream/95 shadow-lg md:h-16 md:w-16">
-                <Play className="h-4 w-4 fill-forest text-forest md:h-6 md:w-6" />
-              </span>
-              <p className="font-serif text-sm text-cream/90 md:text-base">Video — {product.name}</p>
-              <p className="text-[10px] uppercase tracking-widest text-cream/60 md:text-xs">1:00 min</p>
-            </div>
-            <div className="absolute inset-x-3 bottom-2.5 md:inset-x-4 md:bottom-4">
-              <div className="h-1 w-full rounded-full bg-cream/25">
-                <div className="h-1 w-0 rounded-full bg-honey" />
-              </div>
-              <div className="mt-1 flex justify-between text-[10px] text-cream/70">
-                <span>0:00</span>
-                <span>1:00</span>
-              </div>
-            </div>
+  const delivery = product.delivery ?? "in 2 zile";
+  const compareAt = product.compareAtPrice;
+  const producerLabel = product.producer.replace(/^./, (c) => c.toLowerCase());
+
+  return (
+    <div className="min-h-screen bg-white text-forest">
+      <SiteHeader />
+
+      {stickyCta && (
+        <button
+          type="button"
+          onClick={add}
+          className="fixed inset-x-0 top-0 z-50 flex w-full items-center justify-center bg-[#e8b41c] py-3.5 text-[0.95rem] font-medium text-white shadow-sm"
+        >
+          adaugă în coș
+        </button>
+      )}
+
+      <main>
+        <article className="mx-auto w-full max-w-lg">
+          <p className="px-5 pb-3 pt-5 font-serif text-[1.35rem] leading-snug tracking-tight text-black md:text-[1.5rem]">
+            Produs in {product.region} de {producerLabel}
+          </p>
+
+          <div className="relative aspect-square w-full overflow-hidden bg-[#f3f0e8]">
+            <img
+              src={product.image}
+              alt={product.name}
+              width={1024}
+              height={1024}
+              className="h-full w-full object-cover"
+            />
           </div>
 
-          <div>
-            <div className="flex items-center justify-between gap-2">
-              <p className="flex items-center gap-1 text-[10px] uppercase tracking-[0.2em] text-terracotta md:text-xs">
-                <MapPin className="h-3 w-3" /> {product.region}
-              </p>
-              <div className="flex shrink-0 items-center gap-0.5">
-                <button
-                  type="button"
-                  onClick={() => setSaved((s) => !s)}
-                  aria-label="Salvează la favorite"
-                  className="grid h-7 w-7 place-items-center rounded-full text-forest transition-colors hover:bg-forest/5"
-                >
-                  <Heart className={`h-3.5 w-3.5 ${saved ? "fill-terracotta text-terracotta" : ""}`} />
-                </button>
-                <button
-                  type="button"
-                  onClick={share}
-                  aria-label="Distribuie"
-                  className="grid h-7 w-7 place-items-center rounded-full text-forest transition-colors hover:bg-forest/5"
-                >
-                  <Share2 className="h-3.5 w-3.5" />
-                </button>
-              </div>
+          <div className="px-5 pb-6 pt-5">
+            <div className="flex items-start justify-between gap-3">
+              <h1 className="font-sans text-[1.65rem] font-bold leading-tight tracking-tight text-black md:text-[1.85rem]">
+                {product.name}
+              </h1>
+              <RatingStars />
             </div>
-            <h1 className="mt-1.5 font-serif text-2xl leading-tight md:mt-3 md:text-4xl lg:text-5xl">{product.name}</h1>
-            <p className="mt-1 text-xs text-forest-soft md:mt-2 md:text-sm">
-              Produs de <span className="font-medium text-forest">{product.producer}</span>
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-forest-soft md:mt-4 md:text-base lg:text-lg">
+
+            <p className="mt-3 font-serif text-[1.05rem] italic leading-snug text-black/85 md:text-[1.15rem]">
               {product.description}
             </p>
 
-            <div className="mt-4 md:mt-8">
-              <p className="text-[10px] uppercase tracking-wider text-forest-soft md:text-xs">Gramaj</p>
-              <div className="mt-1.5 flex flex-wrap gap-2 md:mt-2">
-                {product.weights.map((w: string) => (
-                  <button
-                    key={w}
-                    onClick={() => setWeight(w)}
-                    className={`rounded-full border px-3.5 py-1.5 text-sm transition-all md:px-4 md:py-2 ${
-                      weight === w
-                        ? "border-forest bg-forest text-cream"
-                        : "border-forest/20 bg-card text-forest hover:border-forest/50"
-                    }`}
-                  >
-                    {w}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <p className="mt-4 text-[0.95rem] font-medium lowercase tracking-wide text-[#6fad6a]">
+              livrare: {delivery}
+            </p>
+            <p className="mt-1.5 text-[0.95rem] text-black">
+              Vândut și livrat de: <span className="font-medium">{producerLabel}</span>
+            </p>
 
-            <div className="mt-4 flex items-end justify-between gap-4 md:mt-8 md:gap-6">
-              <div>
-                <p className="text-[10px] uppercase tracking-wider text-forest-soft md:text-xs">Preț</p>
-                <p className="font-serif text-3xl text-forest md:text-4xl">{product.price * qty} lei</p>
+            <div className="mt-7 flex items-center justify-between gap-4">
+              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                {compareAt != null && (
+                  <span className="text-[1.15rem] text-black/45 line-through">{compareAt} Lei</span>
+                )}
+                <span className="text-[1.35rem] font-bold text-[#e07080]">{product.price} Lei</span>
+                <span className="text-[0.95rem] text-black/40">{formatWeight(weight)}</span>
               </div>
-              <div className="flex items-center gap-1 rounded-full border border-forest/20 bg-card p-1">
-                <button onClick={() => setQty(Math.max(1, qty - 1))} className="grid h-9 w-9 place-items-center rounded-full hover:bg-forest/5" aria-label="Scade">
-                  <Minus className="h-4 w-4" />
-                </button>
-                <span className="w-6 text-center text-sm font-medium">{qty}</span>
-                <button onClick={() => setQty(qty + 1)} className="grid h-9 w-9 place-items-center rounded-full hover:bg-forest/5" aria-label="Crește">
-                  <Plus className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-
-            <div className="mt-4 md:mt-6">
               <button
                 type="button"
-                onClick={() => {
-                  addToCart(product.id, qty);
-                  setCartOpen(true);
-                }}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-honey py-3.5 font-medium text-forest shadow-md transition-transform hover:scale-[1.01] md:py-4"
+                onClick={share}
+                aria-label="Distribuie"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-black/20 text-black transition-colors hover:bg-black/5"
               >
-                <ShoppingBag className="h-4 w-4" /> Adaugă în coș
+                <Share className="h-5 w-5" strokeWidth={1.75} />
               </button>
             </div>
 
-            <ul className="mt-5 space-y-2 border-t border-forest/10 pt-4 text-sm text-forest-soft md:mt-8 md:pt-6">
-              <li>✦ Livrare în 2-4 zile lucrătoare</li>
-              <li>✦ Ambalaj reciclabil, fără plastic</li>
-              <li>✦ Retur gratuit în 14 zile</li>
-            </ul>
+            <button
+              ref={ctaRef}
+              type="button"
+              onClick={add}
+              className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-md bg-[#f0c51a] py-3.5 text-[1.05rem] font-bold text-black shadow-[0_2px_0_rgba(0,0,0,0.06)] transition-transform hover:brightness-105 active:scale-[0.99]"
+            >
+              <ShoppingCart className="h-5 w-5" strokeWidth={2.25} />
+              Adaugă în coș
+            </button>
           </div>
-        </div>
+        </article>
 
-        {related.length > 0 && (
-          <section className="mt-16 md:mt-24">
-            <div className="flex items-baseline justify-between">
-              <h2 className="font-serif text-3xl md:text-4xl">S-ar potrivi și</h2>
-              <Link to="/categorie/$slug" params={{ slug: product.category }} className="text-sm text-terracotta hover:underline">
-                Vezi toate →
-              </Link>
-            </div>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {(showAllRelated ? related : related.slice(0, 4)).map((p: import("@/lib/products").Product) => (
-                <Link
-                  key={p.id}
-                  to="/produs/$id"
-                  params={{ id: p.id }}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-forest/10 bg-card shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
-                >
-                  <div className="relative aspect-square overflow-hidden bg-cream">
-                    <img src={p.image} alt={p.name} loading="lazy" width={512} height={512} className="h-full w-full object-cover transition-transform group-hover:scale-105" />
-                    <ProductStars />
-                    <span className="absolute bottom-2 left-2 rounded-full bg-cream/95 px-2.5 py-1 text-[10px] font-semibold text-forest shadow-sm backdrop-blur">
-                      {p.region}
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col justify-between p-4">
-                    <h3 className="font-serif text-lg text-forest">{p.name}</h3>
-                    <div className="mt-2 flex items-center justify-between gap-2">
-                      <p className="text-sm font-medium text-forest">{p.weights[0]} · {p.price} lei</p>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          addToCart(p.id);
-                        }}
-                        aria-label="Adaugă în coș"
-                        className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-honey text-forest shadow-sm transition-transform hover:scale-110"
-                      >
-                        <Plus className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-            {!showAllRelated && related.length > 4 && (
-              <div className="mt-6 flex justify-center">
-                <button
-                  type="button"
-                  onClick={() => setShowAllRelated(true)}
-                  className="rounded-full border border-forest/20 bg-card px-6 py-2.5 text-sm font-medium text-forest shadow-sm transition-all hover:border-forest/40 hover:shadow-md"
-                >
-                  Vezi mai multe
-                </button>
+        <section className="border-t border-black/5 bg-[#f5f5f5]">
+          <div className="mx-auto w-full max-w-lg">
+            <button
+              type="button"
+              onClick={() => setDetailsOpen((o) => !o)}
+              className="flex w-full items-center justify-between gap-3 border-b border-black/10 bg-white px-4 py-3.5 text-left"
+            >
+              <span className="text-[0.95rem] font-medium text-[#1a1a2e]">
+                Întrebări și detalii despre produs
+              </span>
+              <span className="flex shrink-0 items-center gap-2 text-black/50">
+                <ChevronDown
+                  className={`h-5 w-5 transition-transform ${detailsOpen ? "rotate-180" : ""}`}
+                />
+                <RefreshCw className="h-4 w-4" strokeWidth={1.75} />
+              </span>
+            </button>
+            {detailsOpen && (
+              <div className="border-b border-black/10 bg-white px-4 py-4 text-sm leading-relaxed text-black/70">
+                <p>
+                  Produs artizanal de la {product.producer}, din {product.region}. Gramaje disponibile:{" "}
+                  {product.weights.map(formatWeight).join(", ")}.
+                </p>
+                <p className="mt-2">{product.description}</p>
               </div>
             )}
-          </section>
-        )}
+
+            <div className="flex items-stretch border-b border-black/10 bg-white text-center text-[0.8rem] sm:text-[0.85rem]">
+              <button
+                type="button"
+                onClick={() => setTab("info")}
+                className={`flex-1 border-b-2 px-2 py-3.5 leading-snug transition-colors ${
+                  tab === "info"
+                    ? "border-[#1a1a2e] font-semibold text-[#1a1a2e]"
+                    : "border-transparent font-medium text-black/45"
+                }`}
+              >
+                informații despre produs
+              </button>
+              <span className="w-px self-stretch bg-black/15" aria-hidden="true" />
+              <button
+                type="button"
+                onClick={() => setTab("producer")}
+                className={`flex-1 border-b-2 px-2 py-3.5 leading-snug transition-colors ${
+                  tab === "producer"
+                    ? "border-[#1a1a2e] font-semibold text-[#1a1a2e]"
+                    : "border-transparent font-medium text-black/45"
+                }`}
+              >
+                produse {producerLabel}
+              </button>
+            </div>
+
+            <div className="px-3 py-4">
+              {tab === "info" ? (
+                <div className="rounded-xl bg-white px-4 py-5 text-sm leading-relaxed text-black/75 shadow-[0_2px_10px_rgba(0,0,0,0.06)]">
+                  <p className="font-medium text-[#1a1a2e]">{product.name}</p>
+                  <p className="mt-2">{product.description}</p>
+                  <p className="mt-3">Regiune: {product.region}</p>
+                  <p>Producător: {product.producer}</p>
+                  <p>Livrare: {delivery}</p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-3">
+                  {listing.slice(0, 8).map((p) => (
+                    <ProductListCard key={p.id} product={p} />
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </div>
