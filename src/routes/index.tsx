@@ -103,8 +103,8 @@ function Index() {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-white text-black">
-      <div className="mx-auto flex min-h-[100dvh] w-full max-w-[430px] flex-col">
+    <div className="bg-white text-black">
+      <div className="mx-auto flex w-full max-w-[430px] flex-col">
         {/* Header */}
         <header className="relative z-30 shrink-0 bg-white">
           <div className="px-3.5 pt-2.5">
@@ -189,10 +189,10 @@ function Index() {
           )}
         </header>
 
-        {/* Hero map — poza clientului + titlu clar sub hartă */}
+        {/* Hero map — fără spațiu alb sub hartă */}
         <section className="relative w-full shrink-0 bg-white">
-          <div className="relative w-full px-0.5">
-            <p className="pointer-events-none absolute left-2.5 top-1.5 z-10 max-w-[9.8rem] font-serif text-[13px] font-medium leading-[1.15] text-black">
+          <div className="relative w-full leading-none">
+            <p className="pointer-events-none absolute left-2 top-0.5 z-10 max-w-[7.2rem] font-serif text-[10px] font-medium leading-[1.1] text-black">
               Acțiuni pentru un magazin fizic
             </p>
 
@@ -200,12 +200,12 @@ function Index() {
               src={romaniaMap}
               alt="Hartă România"
               width={1024}
-              height={744}
-              className="pointer-events-none mx-auto block h-auto max-h-[38dvh] w-full object-contain object-center"
+              height={730}
+              className="pointer-events-none mx-auto block h-auto w-full object-contain object-top align-top"
             />
           </div>
 
-          <div className="relative z-10 flex items-center justify-between gap-1.5 bg-white px-2 pb-1 pt-2.5">
+          <div className="relative z-10 flex items-center justify-between gap-1.5 bg-white px-2 pb-0.5 pt-0">
             <p className="min-w-0 flex-1 whitespace-nowrap font-serif text-[19px] italic leading-none tracking-[-0.025em] text-black">
               Platforma producătorilor români
             </p>
@@ -223,7 +223,7 @@ function Index() {
         </section>
 
         {/* Media — ~3 carduri vizibile + peek */}
-        <section className="w-full shrink-0 px-[3px] pt-2.5">
+        <section className="w-full shrink-0 px-[3px] pt-1.5">
           <div
             className="flex gap-[2px] overflow-x-auto"
             style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
@@ -258,7 +258,7 @@ function Index() {
         </section>
 
         {/* Categorii — densitate ca în mockup */}
-        <section className="w-full shrink-0 px-1.5 pt-3.5 pb-1">
+        <section className="w-full shrink-0 px-1.5 pt-2 pb-1">
           <div className="flex flex-col gap-y-[11px]">
             {CATEGORY_ROWS.map((row, i) => (
               <div
@@ -286,7 +286,7 @@ function Index() {
         </section>
 
         {/* Stats */}
-        <section className="mt-auto shrink-0 overflow-hidden bg-[#d6d6d6] text-black">
+        <section className="shrink-0 overflow-hidden bg-[#d6d6d6] text-black">
           <div className="flex animate-marquee whitespace-nowrap py-[7px]">
             {[0, 1].map((copy) => (
               <div key={copy} className="flex shrink-0 items-center gap-9 px-5">
