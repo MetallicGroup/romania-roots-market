@@ -232,7 +232,7 @@ function ProductPage() {
               </button>
             </div>
 
-            <div className="px-3 py-4">
+            <div className="px-2 py-3">
               {tab === "info" ? (
                 <div className="rounded-xl bg-white px-4 py-5 text-sm leading-relaxed text-black/75 shadow-[0_2px_10px_rgba(0,0,0,0.06)]">
                   <p className="font-medium text-[#1a1a2e]">{product.name}</p>
@@ -242,7 +242,7 @@ function ProductPage() {
                   <p>Livrare: {delivery}</p>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-[7px]">
                   {listing.slice(0, 8).map((p) => (
                     <ProductListCard key={p.id} product={p} />
                   ))}
