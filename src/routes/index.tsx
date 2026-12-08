@@ -21,20 +21,8 @@ import catBauturi from "@/assets/categories/bauturi.jpg";
 import catCasa from "@/assets/categories/casa-gradina.jpg";
 import catCosmetice from "@/assets/categories/cosmetice.jpg";
 import catImbracaminte from "@/assets/categories/imbracaminte.jpg";
-import featHaine from "@/assets/home-below/haine.jpg";
-import featUndite from "@/assets/home-below/undite.jpg";
-import featOchelari from "@/assets/home-below/ochelari.jpg";
-import bubbleOffice from "@/assets/home-below/bubbles/office.jpg";
-import bubbleFarmers from "@/assets/home-below/bubbles/farmers.jpg";
-import bubbleCouple from "@/assets/home-below/bubbles/couple.jpg";
-import bubbleWorkers from "@/assets/home-below/bubbles/workers.jpg";
-import bubbleEngineers from "@/assets/home-below/bubbles/engineers.jpg";
-
-const FEATURED_CATS = [
-  { name: "Haine", image: featHaine },
-  { name: "Undițe", image: featUndite },
-  { name: "Ochelari", image: featOchelari },
-] as const;
+import catsExact from "@/assets/home-below/cats-exact.jpg";
+import collageExact from "@/assets/home-below/collage-exact.jpg";
 
 const FOOTER_LINKS = [
   { label: "contul meu", to: "/" as const },
@@ -359,142 +347,70 @@ function Index() {
           </button>
         </section>
 
-        {/* —— Continuare după scroll (referință) —— */}
-        <section className="w-full shrink-0 px-3 pt-5">
-          <div className="grid grid-cols-3 gap-2">
-            {FEATURED_CATS.map((c) => (
-              <Link key={c.name} to="/categorii" className="flex flex-col items-center gap-1.5">
-                <div className="aspect-square w-full overflow-hidden rounded-[16px] border border-black bg-[#f3f0e8]">
-                  <img
-                    src={c.image}
-                    alt={c.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <span className="text-center text-[13px] font-semibold leading-none text-black">
-                  {c.name}
-                </span>
-              </Link>
-            ))}
-          </div>
-
+        {/* —— Continuare după scroll: categorii + buton exact din referință —— */}
+        <section className="relative w-full shrink-0 pt-1">
+          <img
+            src={catsExact}
+            alt="Haine, Undițe, Ochelari — vezi mai multe"
+            className="block h-auto w-full select-none"
+            draggable={false}
+          />
+          {/* hotspot-uri pe cele 3 carduri + buton */}
           <Link
             to="/categorii"
-            className="mt-3.5 flex w-full items-center justify-center rounded-full border border-black px-4 py-[9px] text-[14px] font-medium text-black"
-          >
-            vezi mai multe
-          </Link>
+            aria-label="Haine"
+            className="absolute left-[2%] top-[1%] h-[78%] w-[31%]"
+          />
+          <Link
+            to="/categorii"
+            aria-label="Undițe"
+            className="absolute left-[34.5%] top-[1%] h-[78%] w-[31%]"
+          />
+          <Link
+            to="/categorii"
+            aria-label="Ochelari"
+            className="absolute left-[67%] top-[1%] h-[78%] w-[31%]"
+          />
+          <Link
+            to="/categorii"
+            aria-label="vezi mai multe"
+            className="absolute bottom-[1%] left-[2%] h-[16%] w-[96%]"
+          />
         </section>
 
-        {/* Bubble collage */}
-        <section className="relative w-full shrink-0 overflow-hidden px-1.5 pb-3 pt-5" aria-label="Impact">
-          <div className="relative mx-auto h-[460px] w-full max-w-[400px]">
-            {/* office — left */}
-            <figure className="absolute left-0 top-[4%] z-[2] w-[40%]">
-              <div className="aspect-square overflow-hidden rounded-full border border-black">
-                <img src={bubbleOffice} alt="" className="h-full w-full object-cover" loading="lazy" />
-              </div>
-              <figcaption className="pointer-events-none absolute left-[78%] top-[-2%] z-[6] w-[6.8rem] font-serif text-[11.5px] italic leading-[1.12] text-black">
-                loc de muncă
-                <br />
-                stabil și bine
-                <br />
-                organizat!
-              </figcaption>
-            </figure>
-
-            {/* couple — top mid */}
-            <figure className="absolute left-[42%] top-0 z-[3] w-[26%]">
-              <div className="aspect-square overflow-hidden rounded-full border border-black">
-                <img src={bubbleCouple} alt="" className="h-full w-full object-cover" loading="lazy" />
-              </div>
-              <figcaption className="pointer-events-none absolute left-[108%] top-[12%] w-[5.2rem] font-serif text-[11.5px] italic leading-[1.12] text-black">
-                ne gândim
-                <br />
-                și la diaspora
-              </figcaption>
-            </figure>
-
-            {/* engineers — right */}
-            <figure className="absolute right-0 top-[18%] z-[3] w-[34%]">
-              <div className="aspect-square overflow-hidden rounded-full border border-black">
-                <img src={bubbleEngineers} alt="" className="h-full w-full object-cover" loading="lazy" />
-              </div>
-              <figcaption className="pointer-events-none absolute -left-[70%] top-[6%] z-[6] w-[5.8rem] text-right font-serif text-[11.5px] italic leading-[1.12] text-black">
-                utilaje și
-                <br />
-                ingineri
-                <br />
-                români
-              </figcaption>
-            </figure>
-
-            {/* workers — center */}
-            <figure className="absolute left-[34%] top-[30%] z-[4] w-[38%]">
-              <div className="aspect-square overflow-hidden rounded-full border border-black">
-                <img src={bubbleWorkers} alt="" className="h-full w-full object-cover" loading="lazy" />
-              </div>
-              <figcaption className="pointer-events-none absolute -left-[48%] top-[68%] z-[6] w-[6.2rem] text-right font-serif text-[11px] italic leading-[1.12] text-black">
-                pregătire
-                <br />
-                profesională și
-                <br />
-                contracte de
-                <br />
-                muncă
-              </figcaption>
-            </figure>
-
-            {/* farmers — bottom left */}
-            <figure className="absolute bottom-[14%] left-[4%] z-[2] w-[32%]">
-              <div className="aspect-square overflow-hidden rounded-full border border-black">
-                <img src={bubbleFarmers} alt="" className="h-full w-full object-cover" loading="lazy" />
-              </div>
-              <figcaption className="pointer-events-none absolute left-[4%] top-[104%] w-[8.5rem] font-serif text-[11.5px] italic leading-[1.12] text-black">
-                reușim să nu mai
-                <br />
-                aruncăm producția
-                <br />
-                la gunoi!
-              </figcaption>
-            </figure>
-
-            {/* share near collage */}
-            <button
-              type="button"
-              onClick={shareSite}
-              className="absolute bottom-[2%] right-[4%] z-[5] flex max-w-[9.5rem] items-center gap-1.5 text-left"
-            >
-              <span className="font-serif text-[12px] leading-[1.15] text-black">
-                Fă-ne cunoscuți
-                <br />
-                și prietenilor
-              </span>
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-black/45">
-                <Share className="h-3.5 w-3.5" strokeWidth={1.75} />
-              </span>
-            </button>
-          </div>
+        {/* Collage exact din referință */}
+        <section className="relative w-full shrink-0" aria-label="Impact">
+          <img
+            src={collageExact}
+            alt="loc de muncă stabil; diaspora; utilaje și ingineri români; pregătire profesională; producție valorificată; Fă-ne cunoscuți și prietenilor"
+            className="block h-auto w-full select-none"
+            draggable={false}
+          />
+          <button
+            type="button"
+            onClick={shareSite}
+            aria-label="Distribuie"
+            className="absolute bottom-[4%] right-[3%] h-[12%] w-[12%] rounded-full"
+          />
         </section>
 
         {/* Brand footer */}
-        <footer className="w-full shrink-0 px-3.5 pb-10 pt-4">
-          <Link to="/" className="font-serif text-[28px] font-semibold leading-none tracking-tight">
+        <footer className="w-full shrink-0 px-[14px] pb-10 pt-3">
+          <Link to="/" className="font-serif text-[30px] font-semibold leading-none tracking-tight">
             <span className="text-[#CE1126]">R</span>
             <span className="text-[#F5B400]">O</span>
             <span className="text-[#002B7F]">M</span>
             <span className="text-black">producător</span>
           </Link>
-          <p className="mt-1.5 font-serif text-[15px] italic leading-snug text-black">
+          <p className="mt-1 font-serif text-[15px] italic leading-snug text-black">
             Platforma producătorilor români
           </p>
-          <nav className="mt-5 flex flex-col gap-2.5" aria-label="Link-uri utile">
+          <nav className="mt-5 flex flex-col gap-[11px]" aria-label="Link-uri utile">
             {FOOTER_LINKS.map((l) => (
               <Link
                 key={l.label}
                 to={l.to}
-                className="text-[14px] font-medium leading-none text-black underline-offset-2 hover:underline"
+                className="text-[14px] font-semibold leading-none text-black"
               >
                 {l.label}
               </Link>
