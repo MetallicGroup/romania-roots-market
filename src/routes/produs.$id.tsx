@@ -134,9 +134,10 @@ function ProductPage() {
             </button>
           </div>
         </div>
-        <p className="mx-auto max-w-lg px-4 pb-2 pt-0.5 font-serif text-[0.82rem] italic leading-tight tracking-tight text-black/75">
-          produs in {product.region} de {producerLabel}
-        </p>
+        <div className="mx-auto flex max-w-lg items-baseline justify-between gap-3 px-4 pb-2 pt-0.5 font-serif text-[0.82rem] italic leading-tight tracking-tight text-black/75">
+          <span className="min-w-0 truncate">de {producerLabel}</span>
+          <span className="shrink-0 text-right">in {product.region}</span>
+        </div>
         {searchOpen && (
           <div className="border-t border-black/5 bg-white px-4 py-2.5">
             <div className="mx-auto flex max-w-lg items-center gap-2 rounded-full border border-black/15 bg-[#fafafa] px-3 py-2">
@@ -299,21 +300,16 @@ function ProductPage() {
         </section>
       </main>
 
-      {/* Galben doar pe text; sub el alb ca Safari să nu coloreze a doua bandă. */}
-      <div
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-lg bg-white"
-        style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+      {/* CTA jos, lipit de bottom — fără lift pe safe-area. */}
+      <button
+        type="button"
+        onClick={add}
+        className="fixed inset-x-0 bottom-0 z-40 mx-auto flex w-full max-w-lg items-center justify-center bg-[#f0c51a] py-1.5 transition-[filter] hover:brightness-105 active:brightness-95"
       >
-        <button
-          type="button"
-          onClick={add}
-          className="pointer-events-auto flex w-full items-center justify-center bg-[#f0c51a] py-1.5 transition-[filter] hover:brightness-105 active:brightness-95"
-        >
-          <span className="select-none font-serif text-[1.55rem] italic font-medium leading-none tracking-tight text-white">
-            adaugă în coș
-          </span>
-        </button>
-      </div>
+        <span className="select-none font-serif text-[1.55rem] italic font-medium leading-none tracking-tight text-white">
+          adaugă în coș
+        </span>
+      </button>
 
       <SiteFooter />
     </div>
