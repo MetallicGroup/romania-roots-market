@@ -81,6 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#ffffff" },
       { title: "Prisma Satului — Marketplace de produse românești tradiționale" },
       { name: "description", content: "Miere, dulcețuri și bunătăți de la mici producători din toate regiunile României. Direct de la sat, la ușa ta." },
       { property: "og:title", content: "Prisma Satului — Produse românești tradiționale" },
