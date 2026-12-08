@@ -105,7 +105,7 @@ function ProductPage() {
   return (
     <div className="min-h-screen bg-white text-forest">
       <header className="sticky top-0 z-30 bg-white">
-        <div className="mx-auto flex max-w-lg items-center justify-between px-4 pb-0.5 pt-2.5">
+        <div className="mx-auto flex max-w-lg items-center justify-between px-4 pb-0 pt-2">
           <Link to="/" className="font-serif text-[1.05rem] font-semibold tracking-tight text-black">
             nume site<span className="text-black">.</span>
           </Link>
@@ -134,7 +134,7 @@ function ProductPage() {
             </button>
           </div>
         </div>
-        <div className="mx-auto flex max-w-lg items-baseline justify-between gap-3 px-4 pb-2 pt-0.5 font-serif text-[0.82rem] italic leading-tight tracking-tight text-black/75">
+        <div className="mx-auto flex max-w-lg items-baseline justify-between gap-3 px-4 pb-0 pt-0 font-serif text-[0.82rem] italic leading-none tracking-tight text-black/75">
           <span className="min-w-0 truncate">de {producerLabel}</span>
           <span className="shrink-0 text-right">in {product.region}</span>
         </div>
@@ -300,13 +300,13 @@ function ProductPage() {
         </section>
       </main>
 
-      {/* CTA jos, lipit de bottom — fără lift pe safe-area. */}
+      {/* CTA jos — înălțime pe text. */}
       <button
         type="button"
         onClick={add}
-        className="fixed inset-x-0 bottom-0 z-40 mx-auto flex w-full max-w-lg items-center justify-center bg-[#f0c51a] py-1.5 transition-[filter] hover:brightness-105 active:brightness-95"
+        className="fixed inset-x-0 bottom-0 z-40 mx-auto flex w-full max-w-lg items-center justify-center bg-[#f0c51a] py-0.5 transition-[filter] hover:brightness-105 active:brightness-95"
       >
-        <span className="select-none font-serif text-[1.55rem] italic font-medium leading-none tracking-tight text-white">
+        <span className="select-none font-serif text-[1.35rem] italic font-medium leading-none tracking-tight text-white">
           adaugă în coș
         </span>
       </button>
