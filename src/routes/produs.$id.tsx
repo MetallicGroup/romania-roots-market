@@ -134,8 +134,8 @@ function ProductPage() {
             </button>
           </div>
         </div>
-        <div className="w-full border-b border-black/40" aria-hidden="true" />
-        <div className="mx-auto flex max-w-lg items-baseline justify-between gap-3 px-4 py-1 font-serif text-[0.82rem] italic leading-none tracking-tight text-black/75">
+        <div className="mx-auto h-px w-full max-w-lg bg-black/15" aria-hidden="true" />
+        <div className="mx-auto flex max-w-lg items-baseline justify-between gap-3 px-4 pb-0 pt-0 font-serif text-[0.82rem] italic leading-none tracking-tight text-black/75">
           <span className="min-w-0 truncate">de {producerLabel}</span>
           <span className="shrink-0 text-right">in {product.region}</span>
         </div>
@@ -307,7 +307,7 @@ function ProductPage() {
         onClick={add}
         className="fixed inset-x-0 bottom-0 z-40 mx-auto flex w-full max-w-lg items-center justify-center bg-[#f0c51a] py-0.5 transition-[filter] hover:brightness-105 active:brightness-95"
       >
-        <span className="select-none font-serif text-[1.35rem] italic font-medium leading-none tracking-tight text-white">
+        <span className="select-none font-serif text-[1.55rem] italic font-medium leading-none tracking-wide text-white">
           adaugă în coș
         </span>
       </button>
