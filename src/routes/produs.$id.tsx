@@ -134,6 +134,7 @@ function ProductPage() {
             </button>
           </div>
         </div>
+        <div className="mx-auto h-px w-full max-w-lg bg-black/15" aria-hidden="true" />
         <div className="mx-auto flex max-w-lg items-baseline justify-between gap-3 px-4 pb-0 pt-0 font-serif text-[0.82rem] italic leading-none tracking-tight text-black/75">
           <span className="min-w-0 truncate">de {producerLabel}</span>
           <span className="shrink-0 text-right">in {product.region}</span>
