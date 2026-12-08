@@ -120,7 +120,7 @@ function ProductPage() {
             Produs in {product.region} de {producerLabel}
           </p>
 
-          <div className="relative aspect-square w-full overflow-hidden bg-[#f3f0e8]">
+          <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f3f0e8]">
             <img
               src={product.image}
               alt={product.name}
