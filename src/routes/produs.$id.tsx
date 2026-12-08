@@ -299,18 +299,18 @@ function ProductPage() {
         </section>
       </main>
 
-      <button
-        type="button"
-        onClick={add}
-        className="fixed inset-x-0 bottom-0 z-40 flex w-full items-center justify-center bg-[#f0c51a] py-3.5 pb-[max(0.85rem,env(safe-area-inset-bottom))] transition-transform hover:brightness-105 active:brightness-95"
-      >
-        <span
-          className="text-[1.7rem] font-semibold leading-none text-white"
-          style={{ fontFamily: '"Caveat", cursive' }}
+      {/* Sticky CTA ca în referință: bandă galbenă dreaptă, text alb italic (fără scribble). */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center pb-[max(0.25rem,env(safe-area-inset-bottom))]">
+        <button
+          type="button"
+          onClick={add}
+          className="pointer-events-auto flex h-14 w-full max-w-lg items-center justify-center bg-[#f0c51a] transition-[filter] hover:brightness-105 active:brightness-95"
         >
-          adaugă în coș
-        </span>
-      </button>
+          <span className="select-none font-serif text-[1.55rem] italic font-medium leading-none tracking-tight text-white">
+            adaugă în coș
+          </span>
+        </button>
+      </div>
 
       <SiteFooter />
     </div>
