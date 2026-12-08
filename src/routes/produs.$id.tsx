@@ -65,14 +65,19 @@ function ProductPage() {
   useEffect(() => {
     setDetailsOpen(false);
     setTab("producer");
+    setStickyCta(false);
   }, [product.id]);
 
   useEffect(() => {
     const el = ctaRef.current;
     if (!el) return;
+    // Sticky doar după ce ai trecut de butonul principal (nu când e încă sub fold).
     const io = new IntersectionObserver(
-      ([entry]) => setStickyCta(!entry.isIntersecting),
-      { threshold: 0, rootMargin: "-56px 0px 0px 0px" },
+      ([entry]) => {
+        const pastCta = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        setStickyCta(pastCta);
+      },
+      { threshold: 0, rootMargin: "-8px 0px 0px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -108,7 +113,7 @@ function ProductPage() {
         <button
           type="button"
           onClick={add}
-          className="fixed inset-x-0 top-0 z-50 flex w-full items-center justify-center bg-[#e8b41c] py-3.5 text-[0.95rem] font-medium text-white shadow-sm"
+          className="fixed inset-x-0 top-0 z-40 flex w-full items-center justify-center bg-[#e8b41c] py-3.5 text-[0.95rem] font-medium text-[#1a1a2e] shadow-sm"
         >
           adaugă în coș
         </button>

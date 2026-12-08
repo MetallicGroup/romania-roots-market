@@ -21,8 +21,16 @@ import catBauturi from "@/assets/categories/bauturi.jpg";
 import catCasa from "@/assets/categories/casa-gradina.jpg";
 import catCosmetice from "@/assets/categories/cosmetice.jpg";
 import catImbracaminte from "@/assets/categories/imbracaminte.jpg";
-import catsExact from "@/assets/home-below/cats-exact.jpg";
+import featHaine from "@/assets/home-below/haine.jpg";
+import featUndite from "@/assets/home-below/undite.jpg";
+import featOchelari from "@/assets/home-below/ochelari.jpg";
 import collageExact from "@/assets/home-below/collage-exact.jpg";
+
+const FEATURED_CATS = [
+  { name: "Haine", image: featHaine },
+  { name: "Undițe", image: featUndite },
+  { name: "Ochelari", image: featOchelari },
+] as const;
 
 const FOOTER_LINKS = [
   { label: "contul meu", to: "/" as const },
@@ -347,39 +355,40 @@ function Index() {
           </button>
         </section>
 
-        {/* —— Continuare după scroll: categorii + buton exact din referință —— */}
-        <section className="relative w-full shrink-0 pt-1">
-          <img
-            src={catsExact}
-            alt="Haine, Undițe, Ochelari — vezi mai multe"
-            className="block h-auto w-full select-none"
-            draggable={false}
-          />
-          {/* hotspot-uri pe cele 3 carduri + buton */}
+        {/* —— Continuare: carduri HTML cu linii curate (fără artefacte din foto ecran) —— */}
+        <section className="w-full shrink-0 px-3.5 pt-3">
+          <div className="grid grid-cols-3 gap-2.5">
+            {FEATURED_CATS.map((c) => (
+              <Link
+                key={c.name}
+                to="/categorii"
+                className="overflow-hidden rounded-[12px] border border-black bg-white"
+              >
+                <div className="aspect-[4/5] overflow-hidden bg-[#f3f0e8]">
+                  <img
+                    src={c.image}
+                    alt={c.name}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="border-t border-black py-2 text-center">
+                  <span className="text-[13px] font-semibold leading-none text-black">{c.name}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+
           <Link
             to="/categorii"
-            aria-label="Haine"
-            className="absolute left-[2%] top-[1%] h-[78%] w-[31%]"
-          />
-          <Link
-            to="/categorii"
-            aria-label="Undițe"
-            className="absolute left-[34.5%] top-[1%] h-[78%] w-[31%]"
-          />
-          <Link
-            to="/categorii"
-            aria-label="Ochelari"
-            className="absolute left-[67%] top-[1%] h-[78%] w-[31%]"
-          />
-          <Link
-            to="/categorii"
-            aria-label="vezi mai multe"
-            className="absolute bottom-[1%] left-[2%] h-[16%] w-[96%]"
-          />
+            className="mt-3 flex w-full items-center justify-center rounded-[10px] border border-black px-4 py-2.5 text-[13.5px] font-medium leading-none text-black"
+          >
+            vezi mai multe
+          </Link>
         </section>
 
-        {/* Collage exact din referință */}
-        <section className="relative w-full shrink-0" aria-label="Impact">
+        {/* Collage — crop fără restul de „vezi mai multe” */}
+        <section className="relative w-full shrink-0 pt-2" aria-label="Impact">
           <img
             src={collageExact}
             alt="loc de muncă stabil; diaspora; utilaje și ingineri români; pregătire profesională; producție valorificată; Fă-ne cunoscuți și prietenilor"
@@ -390,22 +399,22 @@ function Index() {
             type="button"
             onClick={shareSite}
             aria-label="Distribuie"
-            className="absolute bottom-[4%] right-[3%] h-[12%] w-[12%] rounded-full"
+            className="absolute bottom-[3%] right-[2.5%] h-[14%] w-[12%] rounded-full"
           />
         </section>
 
         {/* Brand footer */}
-        <footer className="w-full shrink-0 px-[14px] pb-10 pt-3">
+        <footer className="w-full shrink-0 px-4 pb-10 pt-4">
           <Link to="/" className="font-serif text-[30px] font-semibold leading-none tracking-tight">
             <span className="text-[#CE1126]">R</span>
             <span className="text-[#F5B400]">O</span>
             <span className="text-[#002B7F]">M</span>
             <span className="text-black">producător</span>
           </Link>
-          <p className="mt-1 font-serif text-[15px] italic leading-snug text-black">
+          <p className="mt-1.5 font-serif text-[15px] italic leading-snug text-black">
             Platforma producătorilor români
           </p>
-          <nav className="mt-5 flex flex-col gap-[11px]" aria-label="Link-uri utile">
+          <nav className="mt-5 flex flex-col gap-3" aria-label="Link-uri utile">
             {FOOTER_LINKS.map((l) => (
               <Link
                 key={l.label}
