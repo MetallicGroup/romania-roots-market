@@ -113,7 +113,7 @@ function ProductPage() {
         <button
           type="button"
           onClick={add}
-          className="fixed inset-x-0 top-0 z-40 flex w-full items-center justify-center bg-[#e8b41c] py-3.5 text-[0.95rem] font-medium text-[#1a1a2e] shadow-sm"
+          className="fixed inset-x-0 top-0 z-40 flex w-full items-center justify-center bg-[#e8b41c] py-2 text-[0.8rem] font-medium leading-none text-[#1a1a2e] shadow-sm"
         >
           adaugă în coș
         </button>

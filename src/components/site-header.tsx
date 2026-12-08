@@ -7,33 +7,33 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-forest/10 bg-cream/85 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link to="/" className="font-serif text-xl font-semibold tracking-tight text-forest">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-3 py-1.5">
+        <Link to="/" className="font-serif text-[15px] font-semibold tracking-tight text-forest">
           nume site<span className="text-terracotta">.</span>
         </Link>
-        <nav className="hidden items-center gap-6 text-sm text-forest md:flex">
+        <nav className="hidden items-center gap-5 text-[12px] text-forest md:flex">
           <Link to="/categorii" className="hover:text-terracotta" activeProps={{ className: "text-terracotta" }}>Categorii</Link>
           <Link to="/despre" className="hover:text-terracotta" activeProps={{ className: "text-terracotta" }}>Despre noi</Link>
           <Link to="/" className="hover:text-terracotta">Producători</Link>
         </nav>
-        <div className="flex items-center gap-1.5">
-          <Link to="/categorii" className="grid h-9 w-9 place-items-center rounded-full text-forest hover:bg-forest/5 md:hidden" aria-label="Categorii">
-            <Menu className="h-[18px] w-[18px]" />
+        <div className="flex items-center gap-0.5">
+          <Link to="/categorii" className="grid h-7 w-7 place-items-center rounded-full text-forest hover:bg-forest/5 md:hidden" aria-label="Categorii">
+            <Menu className="h-3.5 w-3.5" strokeWidth={1.75} />
           </Link>
-          <button className="grid h-9 w-9 place-items-center rounded-full text-forest hover:bg-forest/5" aria-label="Cont">
-            <User className="h-[18px] w-[18px]" />
+          <button className="grid h-7 w-7 place-items-center rounded-full text-forest hover:bg-forest/5" aria-label="Cont">
+            <User className="h-3.5 w-3.5" strokeWidth={1.75} />
           </button>
-          <button className="grid h-9 w-9 place-items-center rounded-full text-forest hover:bg-forest/5" aria-label="Salvate">
-            <Heart className="h-[18px] w-[18px]" />
+          <button className="grid h-7 w-7 place-items-center rounded-full text-forest hover:bg-forest/5" aria-label="Salvate">
+            <Heart className="h-3.5 w-3.5" strokeWidth={1.75} />
           </button>
           <button
-            className="relative grid h-9 w-9 place-items-center rounded-full text-forest hover:bg-forest/5"
+            className="relative grid h-7 w-7 place-items-center rounded-full text-forest hover:bg-forest/5"
             aria-label="Coș"
             onClick={() => setCartOpen(true)}
           >
-            <ShoppingBag className="h-[18px] w-[18px]" />
+            <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.75} />
             {cartCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-terracotta px-1 text-[10px] font-semibold text-cream">
+              <span className="absolute -right-0.5 -top-0.5 grid h-3 min-w-3 place-items-center rounded-full bg-terracotta px-0.5 text-[8px] font-semibold text-cream">
                 {cartCount}
               </span>
             )}
