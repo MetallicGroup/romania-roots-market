@@ -1,10 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getByProducer, getProduct, products as catalog, relatedProducts } from "@/lib/products";
 import { SiteFooter } from "@/components/site-header";
 import { useCart } from "@/lib/cart";
 import { ProductListCard } from "@/components/product-list-card";
-import { ChevronDown, RefreshCw, Search, Share, ShoppingBag } from "lucide-react";
+import { ChevronDown, RefreshCw, Search, Share, ShoppingBag, ShoppingCart } from "lucide-react";
 
 function defaultWeight(weights: string[]) {
   return weights.find((w) => /1\s*kg/i.test(w)) ?? weights[weights.length - 1] ?? weights[0];
@@ -53,36 +53,6 @@ function RatingStars() {
   );
 }
 
-/** Fond tip pensulă / hârtie ruptă pentru CTA sticky. */
-function BrushStrokeBg() {
-  return (
-    <svg
-      className="pointer-events-none absolute inset-0 h-full w-full"
-      viewBox="0 0 400 64"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      <path
-        fill="#efc01a"
-        d="M6 22
-           C28 8 52 14 78 11
-           C112 7 138 18 172 10
-           C206 3 238 14 274 9
-           C308 5 338 16 372 12
-           C386 10 396 16 398 24
-           L397 44
-           C392 54 372 50 348 52
-           C314 55 286 46 252 53
-           C218 59 188 48 154 54
-           C120 60 90 49 58 53
-           C32 56 16 50 8 44
-           C2 38 2 28 6 22
-           Z"
-      />
-    </svg>
-  );
-}
-
 function ProductPage() {
   const { product, listing } = Route.useLoaderData();
   const { addToCart, setCartOpen, cartCount } = useCart();
@@ -91,12 +61,29 @@ function ProductPage() {
   const [tab, setTab] = useState<"info" | "producer">("producer");
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [stickyCta, setStickyCta] = useState(false);
+  const ctaRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setDetailsOpen(false);
     setTab("producer");
     setSearchOpen(false);
     setQuery("");
+    setStickyCta(false);
+  }, [product.id]);
+
+  useEffect(() => {
+    const el = ctaRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const pastCta = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        setStickyCta(pastCta);
+      },
+      { threshold: 0, rootMargin: "-8px 0px 0px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, [product.id]);
 
   const share = async () => {
@@ -204,7 +191,17 @@ function ProductPage() {
         )}
       </header>
 
-      <main className="pb-20">
+      {stickyCta && (
+        <button
+          type="button"
+          onClick={add}
+          className="fixed inset-x-0 top-0 z-40 flex w-full items-center justify-center bg-[#e8b41c] py-2 text-[0.8rem] font-medium leading-none text-[#1a1a2e] shadow-sm"
+        >
+          adaugă în coș
+        </button>
+      )}
+
+      <main>
         <article className="mx-auto w-full max-w-lg">
           <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f3f0e8]">
             <img
@@ -252,6 +249,16 @@ function ProductPage() {
                 <Share className="h-5 w-5" strokeWidth={1.75} />
               </button>
             </div>
+
+            <button
+              ref={ctaRef}
+              type="button"
+              onClick={add}
+              className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-md bg-[#f0c51a] py-3.5 text-[1.05rem] font-bold text-black shadow-[0_2px_0_rgba(0,0,0,0.06)] transition-transform hover:brightness-105 active:scale-[0.99]"
+            >
+              <ShoppingCart className="h-5 w-5" strokeWidth={2.25} />
+              Adaugă în coș
+            </button>
           </div>
         </article>
 
@@ -328,22 +335,6 @@ function ProductPage() {
           </div>
         </section>
       </main>
-
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center pb-[max(0.2rem,env(safe-area-inset-bottom))]">
-        <button
-          type="button"
-          onClick={add}
-          className="pointer-events-auto relative mx-auto flex h-14 w-[min(100%,32rem)] items-center justify-center px-3 transition-transform active:scale-[0.99]"
-        >
-          <BrushStrokeBg />
-          <span
-            className="relative z-10 -mt-0.5 text-[1.7rem] font-semibold leading-none tracking-wide text-white drop-shadow-[0_1px_0_rgba(0,0,0,0.08)]"
-            style={{ fontFamily: '"Caveat", cursive' }}
-          >
-            adaugă în coș
-          </span>
-        </button>
-      </div>
 
       <SiteFooter />
     </div>
