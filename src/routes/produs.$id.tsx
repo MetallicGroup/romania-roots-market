@@ -1,10 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { getByProducer, getProduct, products as catalog, relatedProducts } from "@/lib/products";
 import { SiteFooter } from "@/components/site-header";
 import { useCart } from "@/lib/cart";
 import { ProductListCard } from "@/components/product-list-card";
-import { ChevronDown, RefreshCw, Search, Share, ShoppingBag, ShoppingCart } from "lucide-react";
+import { ChevronDown, RefreshCw, Search, Share, ShoppingBag } from "lucide-react";
 
 function defaultWeight(weights: string[]) {
   return weights.find((w) => /1\s*kg/i.test(w)) ?? weights[weights.length - 1] ?? weights[0];
@@ -61,29 +61,12 @@ function ProductPage() {
   const [tab, setTab] = useState<"info" | "producer">("producer");
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [stickyCta, setStickyCta] = useState(false);
-  const ctaRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setDetailsOpen(false);
     setTab("producer");
     setSearchOpen(false);
     setQuery("");
-    setStickyCta(false);
-  }, [product.id]);
-
-  useEffect(() => {
-    const el = ctaRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        const pastCta = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-        setStickyCta(pastCta);
-      },
-      { threshold: 0, rootMargin: "-8px 0px 0px 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
   }, [product.id]);
 
   const share = async () => {
@@ -191,17 +174,7 @@ function ProductPage() {
         )}
       </header>
 
-      {stickyCta && (
-        <button
-          type="button"
-          onClick={add}
-          className="fixed inset-x-0 top-0 z-40 flex w-full items-center justify-center bg-[#e8b41c] py-2 text-[0.8rem] font-medium leading-none text-[#1a1a2e] shadow-sm"
-        >
-          adaugă în coș
-        </button>
-      )}
-
-      <main>
+      <main className="pb-20">
         <article className="mx-auto w-full max-w-lg">
           <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f3f0e8]">
             <img
@@ -249,16 +222,6 @@ function ProductPage() {
                 <Share className="h-5 w-5" strokeWidth={1.75} />
               </button>
             </div>
-
-            <button
-              ref={ctaRef}
-              type="button"
-              onClick={add}
-              className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-md bg-[#f0c51a] py-3.5 text-[1.05rem] font-bold text-black shadow-[0_2px_0_rgba(0,0,0,0.06)] transition-transform hover:brightness-105 active:scale-[0.99]"
-            >
-              <ShoppingCart className="h-5 w-5" strokeWidth={2.25} />
-              Adaugă în coș
-            </button>
           </div>
         </article>
 
@@ -335,6 +298,19 @@ function ProductPage() {
           </div>
         </section>
       </main>
+
+      <button
+        type="button"
+        onClick={add}
+        className="fixed inset-x-0 bottom-0 z-40 flex w-full items-center justify-center bg-[#f0c51a] py-3.5 pb-[max(0.85rem,env(safe-area-inset-bottom))] transition-transform hover:brightness-105 active:brightness-95"
+      >
+        <span
+          className="text-[1.7rem] font-semibold leading-none text-white"
+          style={{ fontFamily: '"Caveat", cursive' }}
+        >
+          adaugă în coș
+        </span>
+      </button>
 
       <SiteFooter />
     </div>
