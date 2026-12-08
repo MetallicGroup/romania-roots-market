@@ -299,18 +299,16 @@ function ProductPage() {
         </section>
       </main>
 
-      {/* Sticky CTA ca în referință: bandă galbenă dreaptă, înălțime pe text. */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center pb-[max(0.25rem,env(safe-area-inset-bottom))]">
-        <button
-          type="button"
-          onClick={add}
-          className="pointer-events-auto flex w-full max-w-lg items-center justify-center bg-[#f0c51a] py-1.5 transition-[filter] hover:brightness-105 active:brightness-95"
-        >
-          <span className="select-none font-serif text-[1.55rem] italic font-medium leading-none tracking-tight text-white">
-            adaugă în coș
-          </span>
-        </button>
-      </div>
+      {/* O singură bandă galbenă (safe-area inclus); bara Safari cu URL e UI browser, nu din site. */}
+      <button
+        type="button"
+        onClick={add}
+        className="fixed inset-x-0 bottom-0 z-40 mx-auto flex w-full max-w-lg items-center justify-center bg-[#f0c51a] py-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] transition-[filter] hover:brightness-105 active:brightness-95"
+      >
+        <span className="select-none font-serif text-[1.55rem] italic font-medium leading-none tracking-tight text-white">
+          adaugă în coș
+        </span>
+      </button>
 
       <SiteFooter />
     </div>
