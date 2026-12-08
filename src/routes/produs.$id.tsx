@@ -1,10 +1,10 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import { getByProducer, getProduct, relatedProducts } from "@/lib/products";
-import { SiteHeader, SiteFooter } from "@/components/site-header";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { getByProducer, getProduct, products as catalog, relatedProducts } from "@/lib/products";
+import { SiteFooter } from "@/components/site-header";
 import { useCart } from "@/lib/cart";
 import { ProductListCard } from "@/components/product-list-card";
-import { ChevronDown, RefreshCw, ShoppingCart, Share } from "lucide-react";
+import { ChevronDown, RefreshCw, Search, Share, ShoppingBag } from "lucide-react";
 
 function defaultWeight(weights: string[]) {
   return weights.find((w) => /1\s*kg/i.test(w)) ?? weights[weights.length - 1] ?? weights[0];
@@ -53,34 +53,50 @@ function RatingStars() {
   );
 }
 
+/** Fond tip pensulă / hârtie ruptă pentru CTA sticky. */
+function BrushStrokeBg() {
+  return (
+    <svg
+      className="pointer-events-none absolute inset-0 h-full w-full"
+      viewBox="0 0 400 64"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        fill="#efc01a"
+        d="M6 22
+           C28 8 52 14 78 11
+           C112 7 138 18 172 10
+           C206 3 238 14 274 9
+           C308 5 338 16 372 12
+           C386 10 396 16 398 24
+           L397 44
+           C392 54 372 50 348 52
+           C314 55 286 46 252 53
+           C218 59 188 48 154 54
+           C120 60 90 49 58 53
+           C32 56 16 50 8 44
+           C2 38 2 28 6 22
+           Z"
+      />
+    </svg>
+  );
+}
+
 function ProductPage() {
   const { product, listing } = Route.useLoaderData();
-  const { addToCart, setCartOpen } = useCart();
+  const { addToCart, setCartOpen, cartCount } = useCart();
   const weight = defaultWeight(product.weights);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [tab, setTab] = useState<"info" | "producer">("producer");
-  const [stickyCta, setStickyCta] = useState(false);
-  const ctaRef = useRef<HTMLButtonElement>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     setDetailsOpen(false);
     setTab("producer");
-    setStickyCta(false);
-  }, [product.id]);
-
-  useEffect(() => {
-    const el = ctaRef.current;
-    if (!el) return;
-    // Sticky doar după ce ai trecut de butonul principal (nu când e încă sub fold).
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        const pastCta = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-        setStickyCta(pastCta);
-      },
-      { threshold: 0, rootMargin: "-8px 0px 0px 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    setSearchOpen(false);
+    setQuery("");
   }, [product.id]);
 
   const share = async () => {
@@ -104,33 +120,98 @@ function ProductPage() {
   const delivery = product.delivery ?? "in 2 zile";
   const compareAt = product.compareAtPrice;
   const producerLabel = product.producer.replace(/^./, (c) => c.toLowerCase());
+  const q = query.trim().toLowerCase();
+  const results = q
+    ? catalog
+        .filter(
+          (p) =>
+            p.name.toLowerCase().includes(q) ||
+            p.producer.toLowerCase().includes(q) ||
+            p.region.toLowerCase().includes(q),
+        )
+        .slice(0, 6)
+    : [];
 
   return (
     <div className="min-h-screen bg-white text-forest">
-      <SiteHeader />
+      <header className="sticky top-0 z-30 bg-white">
+        <div className="mx-auto flex max-w-lg items-center justify-between px-4 pb-0.5 pt-2.5">
+          <Link to="/" className="font-serif text-[1.05rem] font-semibold tracking-tight text-black">
+            nume site<span className="text-black">.</span>
+          </Link>
+          <div className="flex items-center gap-0.5">
+            <button
+              type="button"
+              className="grid h-8 w-8 place-items-center rounded-full text-black hover:bg-black/5"
+              aria-label="Caută"
+              aria-expanded={searchOpen}
+              onClick={() => setSearchOpen((v) => !v)}
+            >
+              <Search className="h-[18px] w-[18px]" strokeWidth={1.5} />
+            </button>
+            <button
+              type="button"
+              className="relative grid h-8 w-8 place-items-center rounded-full text-black hover:bg-black/5"
+              aria-label="Coș"
+              onClick={() => setCartOpen(true)}
+            >
+              <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.5} />
+              {cartCount > 0 && (
+                <span className="absolute -right-0.5 -top-0.5 grid h-3.5 min-w-3.5 place-items-center rounded-full bg-[#e07080] px-0.5 text-[9px] font-semibold text-white">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+        <p className="mx-auto max-w-lg px-4 pb-2 pt-0.5 font-serif text-[0.82rem] italic leading-tight tracking-tight text-black/75">
+          produs in {product.region} de {producerLabel}
+        </p>
+        {searchOpen && (
+          <div className="border-t border-black/5 bg-white px-4 py-2.5">
+            <div className="mx-auto flex max-w-lg items-center gap-2 rounded-full border border-black/15 bg-[#fafafa] px-3 py-2">
+              <Search className="h-4 w-4 shrink-0 text-black/40" />
+              <input
+                autoFocus
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Caută produse…"
+                className="w-full bg-transparent text-sm outline-none placeholder:text-black/35"
+              />
+            </div>
+            {results.length > 0 && (
+              <ul className="mx-auto mt-2 max-w-lg divide-y divide-black/5 overflow-hidden rounded-xl border border-black/8 bg-white">
+                {results.map((p) => (
+                  <li key={p.id}>
+                    <Link
+                      to="/produs/$id"
+                      params={{ id: p.id }}
+                      onClick={() => {
+                        setSearchOpen(false);
+                        setQuery("");
+                      }}
+                      className="flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-black/[0.03]"
+                    >
+                      <img src={p.image} alt="" className="h-10 w-10 rounded object-cover" />
+                      <span className="min-w-0 flex-1 truncate font-medium text-black">{p.name}</span>
+                      <span className="shrink-0 text-black/45">{p.price} Lei</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </header>
 
-      {stickyCta && (
-        <button
-          type="button"
-          onClick={add}
-          className="fixed inset-x-0 top-0 z-40 flex w-full items-center justify-center bg-[#e8b41c] py-2 text-[0.8rem] font-medium leading-none text-[#1a1a2e] shadow-sm"
-        >
-          adaugă în coș
-        </button>
-      )}
-
-      <main>
+      <main className="pb-20">
         <article className="mx-auto w-full max-w-lg">
-          <p className="px-5 pb-3 pt-5 font-serif text-[1.35rem] leading-snug tracking-tight text-black md:text-[1.5rem]">
-            Produs in {product.region} de {producerLabel}
-          </p>
-
           <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f3f0e8]">
             <img
               src={product.image}
               alt={product.name}
               width={1024}
-              height={1024}
+              height={1280}
               className="h-full w-full object-cover"
             />
           </div>
@@ -171,16 +252,6 @@ function ProductPage() {
                 <Share className="h-5 w-5" strokeWidth={1.75} />
               </button>
             </div>
-
-            <button
-              ref={ctaRef}
-              type="button"
-              onClick={add}
-              className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-md bg-[#f0c51a] py-3.5 text-[1.05rem] font-bold text-black shadow-[0_2px_0_rgba(0,0,0,0.06)] transition-transform hover:brightness-105 active:scale-[0.99]"
-            >
-              <ShoppingCart className="h-5 w-5" strokeWidth={2.25} />
-              Adaugă în coș
-            </button>
           </div>
         </article>
 
@@ -257,6 +328,23 @@ function ProductPage() {
           </div>
         </section>
       </main>
+
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center pb-[max(0.2rem,env(safe-area-inset-bottom))]">
+        <button
+          type="button"
+          onClick={add}
+          className="pointer-events-auto relative mx-auto flex h-14 w-[min(100%,32rem)] items-center justify-center px-3 transition-transform active:scale-[0.99]"
+        >
+          <BrushStrokeBg />
+          <span
+            className="relative z-10 -mt-0.5 text-[1.7rem] font-semibold leading-none tracking-wide text-white drop-shadow-[0_1px_0_rgba(0,0,0,0.08)]"
+            style={{ fontFamily: '"Caveat", cursive' }}
+          >
+            adaugă în coș
+          </span>
+        </button>
+      </div>
+
       <SiteFooter />
     </div>
   );
