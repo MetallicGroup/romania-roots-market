@@ -106,13 +106,16 @@ function ProductPage() {
     <div className="min-h-screen bg-white text-forest">
       <header className="sticky top-0 z-30 bg-white">
         <div className="mx-auto flex max-w-lg items-center justify-between px-4 pb-0 pt-2">
-          <Link to="/" className="font-serif text-[1.05rem] font-semibold tracking-tight text-black">
-            nume site<span className="text-black">.</span>
+          <Link to="/" className="font-serif text-[22px] font-semibold leading-none tracking-tight">
+            <span className="text-[#CE1126]">R</span>
+            <span className="text-[#F5B400]">O</span>
+            <span className="text-[#002B7F]">M</span>
+            <span className="text-black">producător</span>
           </Link>
-          <div className="flex items-center gap-0.5">
+          <div className="-mr-1 flex items-center gap-0">
             <button
               type="button"
-              className="grid h-8 w-8 place-items-center rounded-full text-black hover:bg-black/5"
+              className="grid h-8 w-7 place-items-center text-black hover:bg-black/5"
               aria-label="Caută"
               aria-expanded={searchOpen}
               onClick={() => setSearchOpen((v) => !v)}
@@ -121,13 +124,13 @@ function ProductPage() {
             </button>
             <button
               type="button"
-              className="relative grid h-8 w-8 place-items-center rounded-full text-black hover:bg-black/5"
+              className="relative grid h-8 w-11 place-items-center text-black hover:bg-black/5"
               aria-label="Coș"
               onClick={() => setCartOpen(true)}
             >
-              <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.5} />
+              <ShoppingBag className="h-[20px] w-[22px]" strokeWidth={1.5} />
               {cartCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 grid h-3.5 min-w-3.5 place-items-center rounded-full bg-[#e07080] px-0.5 text-[9px] font-semibold text-white">
+                <span className="absolute right-0.5 top-0 grid h-3.5 min-w-3.5 place-items-center rounded-full bg-[#CE1126] px-0.5 text-[9px] font-semibold text-white">
                   {cartCount}
                 </span>
               )}
