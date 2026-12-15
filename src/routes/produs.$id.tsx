@@ -205,13 +205,15 @@ function ProductPage() {
               Vândut și livrat de: <span className="font-medium">{producerLabel}</span>
             </p>
 
-            <div className="mt-7 flex items-center justify-between gap-4">
-              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+            <div className="mt-7 flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                  <span className="text-[1.35rem] font-bold text-[#e07080]">{product.price} Lei</span>
+                  <span className="text-[0.95rem] text-black/40">{formatWeight(weight)}</span>
+                </div>
                 {compareAt != null && (
-                  <span className="text-[1.15rem] text-black/45 line-through">{compareAt} Lei</span>
+                  <p className="mt-0.5 text-[1.05rem] text-black/45 line-through">{compareAt} Lei</p>
                 )}
-                <span className="text-[1.35rem] font-bold text-[#e07080]">{product.price} Lei</span>
-                <span className="text-[0.95rem] text-black/40">{formatWeight(weight)}</span>
               </div>
               <button
                 type="button"
