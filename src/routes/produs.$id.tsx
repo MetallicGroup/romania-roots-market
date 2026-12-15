@@ -227,7 +227,7 @@ function ProductPage() {
           <button
             type="button"
             onClick={add}
-            className="flex w-full items-center justify-center bg-[#f0c51a] py-2 transition-[filter] hover:brightness-105 active:brightness-95"
+            className="relative left-1/2 flex w-screen max-w-none -translate-x-1/2 items-center justify-center bg-[#f0c51a] py-2 transition-[filter] hover:brightness-105 active:brightness-95"
           >
             <span className="select-none font-serif text-[1.55rem] italic font-medium leading-none tracking-wide text-white">
               adaugă în coș
