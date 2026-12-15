@@ -393,7 +393,7 @@ function Index() {
                 to="/categorii"
                 className="overflow-hidden rounded-[10px] border border-black bg-white"
               >
-                <div className="aspect-[3/4] w-full overflow-hidden bg-[#f3f0e8]">
+                <div className="aspect-square w-full overflow-hidden bg-[#f3f0e8]">
                   <img
                     src={c.image}
                     alt=""
@@ -401,7 +401,7 @@ function Index() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <div className="border-t border-black py-1.5 text-center">
+                <div className="border-t border-black py-0.5 text-center leading-none">
                   <span className="text-[12px] font-light leading-none tracking-wide text-black">
                     {c.name}
                   </span>
