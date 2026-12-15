@@ -186,7 +186,7 @@ function ProductPage() {
             />
           </div>
 
-          <div className="px-5 pb-6 pt-5">
+          <div className="px-5 pb-4 pt-5">
             <div className="flex items-start justify-between gap-3">
               <h1 className="font-sans text-[1.65rem] font-bold leading-tight tracking-tight text-black md:text-[1.85rem]">
                 {product.name}
@@ -222,17 +222,17 @@ function ProductPage() {
                 <Share className="h-5 w-5" strokeWidth={1.75} />
               </button>
             </div>
-
-            <button
-              type="button"
-              onClick={add}
-              className="mt-4 flex w-full items-center justify-center bg-[#f0c51a] py-2 transition-[filter] hover:brightness-105 active:brightness-95"
-            >
-              <span className="select-none font-serif text-[1.55rem] italic font-medium leading-none tracking-wide text-white">
-                adaugă în coș
-              </span>
-            </button>
           </div>
+
+          <button
+            type="button"
+            onClick={add}
+            className="flex w-full items-center justify-center bg-[#f0c51a] py-2 transition-[filter] hover:brightness-105 active:brightness-95"
+          >
+            <span className="select-none font-serif text-[1.55rem] italic font-medium leading-none tracking-wide text-white">
+              adaugă în coș
+            </span>
+          </button>
         </article>
 
         <section className="border-t border-black/5 bg-[#f5f5f5]">
