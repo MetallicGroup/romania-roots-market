@@ -384,14 +384,14 @@ function Index() {
           </button>
         </section>
 
-        {/* —— Categorii: 6 rânduri × 3, pătrate —— */}
-        <section className="w-full shrink-0 px-3.5 pt-3">
-          <div className="grid grid-cols-3 gap-1.5">
+        {/* —— Categorii: 6 rânduri × 3, pătrate, aproape lipite —— */}
+        <section className="w-full shrink-0 px-1.5 pt-3">
+          <div className="grid grid-cols-3 gap-[3px]">
             {FEATURED_CATS.map((c) => (
               <Link
                 key={c.name}
                 to="/categorii"
-                className="overflow-hidden rounded-[10px] border border-black bg-white"
+                className="overflow-hidden rounded-[8px] border border-black bg-white"
               >
                 <div className="aspect-square w-full overflow-hidden bg-[#f3f0e8]">
                   <img
