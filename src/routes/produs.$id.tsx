@@ -226,7 +226,7 @@ function ProductPage() {
             <button
               type="button"
               onClick={add}
-              className="mt-3 flex w-full items-center justify-center bg-[#f0c51a] py-0.5 transition-[filter] hover:brightness-105 active:brightness-95"
+              className="mt-4 flex w-full items-center justify-center bg-[#f0c51a] py-2 transition-[filter] hover:brightness-105 active:brightness-95"
             >
               <span className="select-none font-serif text-[1.55rem] italic font-medium leading-none tracking-wide text-white">
                 adaugă în coș
