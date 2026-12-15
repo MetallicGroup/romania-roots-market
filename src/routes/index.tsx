@@ -26,15 +26,38 @@ import featUndite from "@/assets/home-below/undite.jpg";
 import featOchelari from "@/assets/home-below/ochelari.jpg";
 import featIncaltaminte from "@/assets/home-below/incaltaminte.jpg";
 import featGenti from "@/assets/home-below/genti.jpg";
+import featBijuterii from "@/assets/home-below/bijuterii.jpg";
+import featSport from "@/assets/home-below/sport.jpg";
+import featElectronice from "@/assets/home-below/electronice.jpg";
+import featJucarii from "@/assets/home-below/jucarii.jpg";
+import featCarti from "@/assets/home-below/carti.jpg";
+import featAuto from "@/assets/home-below/auto.jpg";
+import featMobila from "@/assets/home-below/mobila.jpg";
+import featMestesuguri from "@/assets/home-below/mestesuguri.jpg";
+import featExcursii from "@/assets/home-below/excursii.jpg";
 import collageExact from "@/assets/home-below/collage-exact.jpg";
 import { ProductListCard } from "@/components/product-list-card";
 
+/** 6 rânduri × 3 categorii, pătrate */
 const FEATURED_CATS: { name: string; image: string }[] = [
   { name: "Haine", image: featHaine },
   { name: "Undițe", image: featUndite },
   { name: "Ochelari", image: featOchelari },
   { name: "Încălțăminte", image: featIncaltaminte },
   { name: "Genți", image: featGenti },
+  { name: "Bijuterii", image: featBijuterii },
+  { name: "Alimentare", image: catAlimentare },
+  { name: "Băuturi", image: catBauturi },
+  { name: "Casă & grădină", image: catCasa },
+  { name: "Cosmetice", image: catCosmetice },
+  { name: "Sport", image: featSport },
+  { name: "Electronice", image: featElectronice },
+  { name: "Jucării", image: featJucarii },
+  { name: "Cărți", image: featCarti },
+  { name: "Auto", image: featAuto },
+  { name: "Mobilă", image: featMobila },
+  { name: "Meșteșuguri", image: featMestesuguri },
+  { name: "Excursii", image: featExcursii },
 ];
 
 const FOOTER_LINKS = [
@@ -361,9 +384,9 @@ function Index() {
           </button>
         </section>
 
-        {/* —— Categorii principale: una sub alta, pătrate —— */}
+        {/* —— Categorii: 6 rânduri × 3, pătrate —— */}
         <section className="w-full shrink-0 px-3.5 pt-3">
-          <div className="flex flex-col gap-2.5">
+          <div className="grid grid-cols-3 gap-2.5">
             {FEATURED_CATS.map((c) => (
               <Link
                 key={c.name}
@@ -379,7 +402,7 @@ function Index() {
                   />
                 </div>
                 <div className="border-t border-black py-2 text-center">
-                  <span className="text-[13px] font-semibold leading-none text-black">{c.name}</span>
+                  <span className="text-[12px] font-semibold leading-none text-black">{c.name}</span>
                 </div>
               </Link>
             ))}
