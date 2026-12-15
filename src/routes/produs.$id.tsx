@@ -174,7 +174,7 @@ function ProductPage() {
         )}
       </header>
 
-      <main className="pb-20">
+      <main>
         <article className="mx-auto w-full max-w-lg">
           <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f3f0e8]">
             <img
@@ -205,15 +205,13 @@ function ProductPage() {
               Vândut și livrat de: <span className="font-medium">{producerLabel}</span>
             </p>
 
-            <div className="mt-7 flex items-start justify-between gap-4">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                  <span className="text-[1.35rem] font-bold text-[#e07080]">{product.price} Lei</span>
-                  <span className="text-[0.95rem] text-black/40">{formatWeight(weight)}</span>
-                </div>
+            <div className="mt-7 flex items-center justify-between gap-4">
+              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                 {compareAt != null && (
-                  <p className="mt-0.5 text-[1.05rem] text-black/45 line-through">{compareAt} Lei</p>
+                  <span className="text-[1.15rem] text-black/45 line-through">{compareAt} Lei</span>
                 )}
+                <span className="text-[1.35rem] font-bold text-[#e07080]">{product.price} Lei</span>
+                <span className="text-[0.95rem] text-black/40">{formatWeight(weight)}</span>
               </div>
               <button
                 type="button"
@@ -224,6 +222,16 @@ function ProductPage() {
                 <Share className="h-5 w-5" strokeWidth={1.75} />
               </button>
             </div>
+
+            <button
+              type="button"
+              onClick={add}
+              className="mt-3 flex w-full items-center justify-center bg-[#f0c51a] py-0.5 transition-[filter] hover:brightness-105 active:brightness-95"
+            >
+              <span className="select-none font-serif text-[1.55rem] italic font-medium leading-none tracking-wide text-white">
+                adaugă în coș
+              </span>
+            </button>
           </div>
         </article>
 
@@ -300,17 +308,6 @@ function ProductPage() {
           </div>
         </section>
       </main>
-
-      {/* CTA jos — înălțime pe text. */}
-      <button
-        type="button"
-        onClick={add}
-        className="fixed inset-x-0 bottom-0 z-40 mx-auto flex w-full max-w-lg items-center justify-center bg-[#f0c51a] py-0.5 transition-[filter] hover:brightness-105 active:brightness-95"
-      >
-        <span className="select-none font-serif text-[1.55rem] italic font-medium leading-none tracking-wide text-white">
-          adaugă în coș
-        </span>
-      </button>
 
       <SiteFooter />
     </div>
