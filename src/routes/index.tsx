@@ -24,6 +24,8 @@ import catImbracaminte from "@/assets/categories/imbracaminte.jpg";
 import featHaine from "@/assets/home-below/haine.jpg";
 import featUndite from "@/assets/home-below/undite.jpg";
 import featOchelari from "@/assets/home-below/ochelari.jpg";
+import featIncaltaminte from "@/assets/home-below/incaltaminte.jpg";
+import featGenti from "@/assets/home-below/genti.jpg";
 import collageExact from "@/assets/home-below/collage-exact.jpg";
 import { ProductListCard } from "@/components/product-list-card";
 
@@ -31,11 +33,8 @@ const FEATURED_CATS: { name: string; image: string }[] = [
   { name: "Haine", image: featHaine },
   { name: "Undițe", image: featUndite },
   { name: "Ochelari", image: featOchelari },
-  { name: "Alimentare", image: catAlimentare },
-  { name: "Băuturi", image: catBauturi },
-  { name: "Casă & grădină", image: catCasa },
-  { name: "Cosmetice", image: catCosmetice },
-  { name: "Îmbrăcăminte", image: catImbracaminte },
+  { name: "Încălțăminte", image: featIncaltaminte },
+  { name: "Genți", image: featGenti },
 ];
 
 const FOOTER_LINKS = [
@@ -362,16 +361,16 @@ function Index() {
           </button>
         </section>
 
-        {/* —— Categorii principale: swipe orizontal —— */}
-        <section className="w-full shrink-0 pt-3">
-          <div className="flex gap-2.5 overflow-x-auto px-3.5 pb-1 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {/* —— Categorii principale: una sub alta, pătrate —— */}
+        <section className="w-full shrink-0 px-3.5 pt-3">
+          <div className="flex flex-col gap-2.5">
             {FEATURED_CATS.map((c) => (
               <Link
                 key={c.name}
                 to="/categorii"
-                className="w-[31%] min-w-[7.25rem] shrink-0 snap-start overflow-hidden rounded-[12px] border border-black bg-white"
+                className="overflow-hidden rounded-[12px] border border-black bg-white"
               >
-                <div className="aspect-[4/5] overflow-hidden bg-[#f3f0e8]">
+                <div className="aspect-square overflow-hidden bg-[#f3f0e8]">
                   <img
                     src={c.image}
                     alt={c.name}
@@ -386,22 +385,20 @@ function Index() {
             ))}
           </div>
 
-          <div className="px-3.5">
-            <button
-              type="button"
-              onClick={() => setShowAllProducts((v) => !v)}
-              className="mt-3 flex w-full items-center justify-center rounded-[10px] border border-black px-4 py-2.5 text-[13.5px] font-medium leading-none text-black"
-            >
-              {showAllProducts ? "ascunde produsele" : "vezi mai multe"}
-            </button>
-            {showAllProducts && (
-              <div className="mt-3 grid grid-cols-2 gap-[7px]">
-                {catalog.map((p) => (
-                  <ProductListCard key={p.id} product={p} />
-                ))}
-              </div>
-            )}
-          </div>
+          <button
+            type="button"
+            onClick={() => setShowAllProducts((v) => !v)}
+            className="mt-3 flex w-full items-center justify-center rounded-[10px] border border-black px-4 py-2.5 text-[13.5px] font-medium leading-none text-black"
+          >
+            {showAllProducts ? "ascunde produsele" : "vezi mai multe"}
+          </button>
+          {showAllProducts && (
+            <div className="mt-3 grid grid-cols-2 gap-[7px]">
+              {catalog.map((p) => (
+                <ProductListCard key={p.id} product={p} />
+              ))}
+            </div>
+          )}
         </section>
 
         {/* Collage — crop fără restul de „vezi mai multe” */}
