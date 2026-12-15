@@ -386,14 +386,14 @@ function Index() {
 
         {/* —— Categorii: 6 rânduri × 3, pătrate —— */}
         <section className="w-full shrink-0 px-3.5 pt-3">
-          <div className="grid grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-3 gap-1.5">
             {FEATURED_CATS.map((c) => (
               <Link
                 key={c.name}
                 to="/categorii"
-                className="overflow-hidden rounded-[12px] border border-black bg-white"
+                className="overflow-hidden rounded-[10px] border border-black bg-white"
               >
-                <div className="aspect-square overflow-hidden bg-[#f3f0e8]">
+                <div className="aspect-[3/4] overflow-hidden bg-[#f3f0e8]">
                   <img
                     src={c.image}
                     alt={c.name}
@@ -401,7 +401,7 @@ function Index() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <div className="border-t border-black py-2 text-center">
+                <div className="border-t border-black py-1.5 text-center">
                   <span className="text-[12px] font-semibold leading-none text-black">{c.name}</span>
                 </div>
               </Link>
