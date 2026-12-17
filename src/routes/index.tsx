@@ -348,40 +348,15 @@ function Index() {
           </div>
         </section>
 
-        {/* Social + share */}
-        <section className="flex w-full shrink-0 items-center justify-between gap-2 px-2.5 py-1.5">
-          <div className="flex items-center gap-0.5">
-            <SocialBtn label="Google">
-              <GoogleG />
-            </SocialBtn>
-            <SocialBtn label="Instagram" className="text-[#E1306C]">
-              <Instagram className="h-6 w-6" strokeWidth={1.7} />
-            </SocialBtn>
-            <SocialBtn label="TikTok" className="text-black">
-              <TikTokIcon />
-            </SocialBtn>
-            <SocialBtn label="YouTube" className="text-[#FF0000]">
-              <Youtube className="h-7 w-7" strokeWidth={1.5} />
-            </SocialBtn>
-            <SocialBtn label="X" className="text-black">
-              <XIcon />
-            </SocialBtn>
-            <SocialBtn label="Facebook" className="text-[#1877F2]">
-              <Facebook className="h-6 w-6 fill-current" strokeWidth={0} />
-            </SocialBtn>
-          </div>
-          <button
-            type="button"
-            onClick={shareSite}
-            className="flex items-center gap-1.5 text-left"
-          >
-            <span className="max-w-[7.5rem] font-serif text-[11.5px] leading-[1.15] text-black">
-              Fă-ne cunoscuți și prietenilor tăi
-            </span>
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-black/35">
-              <Share className="h-3 w-3" strokeWidth={1.75} />
-            </span>
-          </button>
+        {/* 5 motto-uri (în locul rețelelor sociale) */}
+        <section className="w-full shrink-0 px-3.5 py-2.5">
+          <ul className="flex flex-col gap-0.5 font-serif text-[14px] italic leading-snug text-black">
+            <li>Autentic românesc</li>
+            <li>Făcut cu grijă și drag de tradiție</li>
+            <li>De la oameni harnici, direct pentru tine</li>
+            <li>Calitate adevărată</li>
+            <li>Sprijinim micii producători și afacerile locale</li>
+          </ul>
         </section>
 
         {/* —— Categorii: 6 rânduri × 3, pătrate, aproape lipite —— */}
@@ -442,8 +417,44 @@ function Index() {
           />
         </section>
 
+        {/* Social + share — aproape de footer */}
+        <section className="flex w-full shrink-0 items-center justify-between gap-2 px-2.5 pb-1 pt-3">
+          <div className="flex items-center gap-0.5">
+            <SocialBtn label="Google">
+              <GoogleG />
+            </SocialBtn>
+            <SocialBtn label="Instagram" className="text-[#E1306C]">
+              <Instagram className="h-6 w-6" strokeWidth={1.7} />
+            </SocialBtn>
+            <SocialBtn label="TikTok" className="text-black">
+              <TikTokIcon />
+            </SocialBtn>
+            <SocialBtn label="YouTube" className="text-[#FF0000]">
+              <Youtube className="h-7 w-7" strokeWidth={1.5} />
+            </SocialBtn>
+            <SocialBtn label="X" className="text-black">
+              <XIcon />
+            </SocialBtn>
+            <SocialBtn label="Facebook" className="text-[#1877F2]">
+              <Facebook className="h-6 w-6 fill-current" strokeWidth={0} />
+            </SocialBtn>
+          </div>
+          <button
+            type="button"
+            onClick={shareSite}
+            className="flex items-center gap-1.5 text-left"
+          >
+            <span className="max-w-[7.5rem] font-serif text-[11.5px] leading-[1.15] text-black">
+              Fă-ne cunoscuți și prietenilor tăi
+            </span>
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-black/35">
+              <Share className="h-3 w-3" strokeWidth={1.75} />
+            </span>
+          </button>
+        </section>
+
         {/* Brand footer */}
-        <footer className="w-full shrink-0 px-4 pb-10 pt-4">
+        <footer className="w-full shrink-0 px-4 pb-10 pt-2">
           <Link to="/" className="font-serif text-[30px] font-semibold leading-none tracking-tight">
             <span className="text-[#CE1126]">R</span>
             <span className="text-[#F5B400]">O</span>
